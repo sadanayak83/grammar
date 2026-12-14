@@ -1,0 +1,46 @@
+{
+  "python_tests": {
+    "command": "python -m pytest -q",
+    "passed": 31,
+    "failed": 0
+  },
+  "live_api_validation_cases": 11,
+  "live_api_limit_checks": [
+    {
+      "input": "2,501 supplementary Unicode characters",
+      "status": 200,
+      "original_preserved": true
+    },
+    {
+      "input": "5,000 supplementary Unicode characters",
+      "status": 200,
+      "original_preserved": true
+    },
+    {
+      "input": "5,000 ASCII characters",
+      "status": 200,
+      "original_preserved": true
+    },
+    {
+      "input": "5,001 supplementary Unicode characters",
+      "status": 413
+    }
+  ],
+  "evaluation_requests": 1610,
+  "reference_aligned_files_verified": 10,
+  "prediction_rows_independently_rescored": 1610,
+  "reviewed_failure_examples_matched_to_live_predictions": 5,
+  "browser_live_checks": 13,
+  "browser_simulated_checks": 2,
+  "browser_console_errors": 0,
+  "browser_mobile_widths_px": [
+    320,
+    390
+  ],
+  "mobile_no_horizontal_overflow": true,
+  "copy_button": "Browser confirmed copied corrected text.",
+  "backend_hashes_match_evaluation": true,
+  "scorer_hash_matches_evaluation": true,
+  "engine": "Local LanguageTool 6.6",
+  "training": "None"
+}

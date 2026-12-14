@@ -1,0 +1,10 @@
+{"id": "demo-01", "source": "Assignment illustrative examples (not heldout)", "text": "She go to college every day.", "references": ["She goes to college every day."], "control": false}
+{"id": "demo-02", "source": "Assignment illustrative examples (not heldout)", "text": "He have completed the assignment.", "references": ["He has completed the assignment."], "control": false}
+{"id": "demo-03", "source": "Assignment illustrative examples (not heldout)", "text": "They was playing cricket.", "references": ["They were playing cricket."], "control": false}
+{"id": "demo-04", "source": "Assignment illustrative examples (not heldout)", "text": "I am interested on NLP.", "references": ["I am interested in NLP."], "control": false}
+{"id": "demo-05", "source": "Assignment illustrative examples (not heldout)", "text": "Each student have submitted the report.", "references": ["Each student has submitted the report."], "control": false}
+{"id": "demo-06", "source": "Assignment illustrative examples (not heldout)", "text": "The results of the experiment is significant.", "references": ["The results of the experiment are significant."], "control": false}
+{"id": "demo-07", "source": "Assignment illustrative examples (not heldout)", "text": "She discussed about the research proposal.", "references": ["She discussed the research proposal."], "control": false}
+{"id": "demo-08", "source": "Assignment illustrative examples (not heldout)", "text": "He bought an university book.", "references": ["He bought a university book."], "control": false}
+{"id": "demo-09", "source": "Assignment illustrative examples (not heldout)", "text": "I have seen him yesterday.", "references": ["I saw him yesterday."], "control": false}
+{"id": "demo-10", "source": "Assignment illustrative examples (not heldout)", "text": "The students completed their assignments.", "references": ["The students completed their assignments."], "control": true}

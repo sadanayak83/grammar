@@ -1,0 +1,8 @@
+{
+  "created_utc": "2026-12-07T16:08:42.716887+00:00",
+  "sentences": 48,
+  "incorrect": 30,
+  "correct_controls": 18,
+  "sha256": "48eb67c438e035e2b725d715d174ceb921c457c508cf67ca235f5fa0ae35b6fe",
+  "protocol": "Written before inspecting engine predictions. Not used for rule tuning; outputs may be inspected only after engine freeze. Includes informal US-English controls with notes and four grammatical categories. Two article examples are additional controls."
+}

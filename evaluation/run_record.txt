@@ -1,0 +1,61 @@
+Command: python scripts/evaluate.py --api-url http://127.0.0.1:5057 --output /private/tmp/grammar-psa-final-evaluation.fQCt15
+Completed 1,610 successful POST /correct requests.
+Test cases per configuration: {'jfleg_test': 747, 'authored_holdout': 48, 'assignment_examples': 10}
+No transport/server errors or missing predictions.
+No model training or fine-tuning was performed.
+
+{
+  "run_started_utc": "2026-12-14T05:22:40.005296+00:00",
+  "api_url": "http://127.0.0.1:5057",
+  "engine_file_sha256": {
+    "app.py": "bf8455e8e1db6cdfeffd7a153796e09d1cbaa02f470b1753fc776c4ba363e220",
+    "engine.py": "e24367aa5bcb10a746be624df2018a3b74c216894ffe72158e5a904af4f38651",
+    "server.properties": "870ceffe59b3738caa45384dc19f6fd2de80a6f7c1fe80e7504c7cf52983c31d"
+  },
+  "run_completed_utc": "2026-12-14T05:23:02.249921+00:00",
+  "requests_completed": 1610,
+  "scorer_sha256": "a5519061c28515d4bdd400efa4257393ef40919e6b526a9c215849b191fd33d0",
+  "input_sha256": {
+    "jfleg_test": "8ad046b0b1e33100abbf9b29dc824dcd03fa82a8a9a690a15ff1ec0a305a591e",
+    "authored_holdout": "48eb67c438e035e2b725d715d174ceb921c457c508cf67ca235f5fa0ae35b6fe",
+    "assignment_examples": "7ab30c9ba13013adc2b65d6530993f8ecb0171a80a1f0014fc562979ae68c15a"
+  },
+  "command": "python scripts/evaluate.py --api-url http://127.0.0.1:5057 --output /private/tmp/grammar-psa-final-evaluation.fQCt15",
+  "runtime": {
+    "python": "3.12.2",
+    "platform": "macOS-26.7.3-arm64-arm-64bit",
+    "requests": "2.32.5",
+    "flask": "3.1.2"
+  },
+  "engine_metadata": {
+    "name": "Local LanguageTool with contextual rules and application edit policy",
+    "version": "6.6",
+    "language": "en-US",
+    "training": "No training or fine-tuning performed",
+    "offset_unit": "Unicode codepoints",
+    "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+  },
+  "holdout_sha256": "48eb67c438e035e2b725d715d174ceb921c457c508cf67ca235f5fa0ae35b6fe",
+  "test_cases": {
+    "jfleg_test": 747,
+    "authored_holdout": 48,
+    "assignment_examples": 10
+  },
+  "configurations": [
+    "basic",
+    "guarded"
+  ],
+  "jfleg_limit": null,
+  "training": "No training or fine-tuning. Pre-existing local grammar library used for inference.",
+  "scorer": "Custom exact source-token-span plus replacement-token edit matching using Python difflib.SequenceMatcher(autojunk=False); not ERRANT, not M2, not GLEU.",
+  "reference_selection": "Per-sentence oracle selects reference maximizing F0.5, then TP, then minimizing FP+FN, then lowest reference index. The same optimistic policy applies to both configurations and can select different references, so gold edit totals can differ.",
+  "exact_match": "Token-sequence exact match to any reference; whitespace ignored, case and punctuation preserved.",
+  "controls": "Overcorrection denominator is explicitly authored grammatical controls only (including stylistic/informal US-English examples), not inferred JFLEG labels.",
+  "zero_denominator": "Precision=1 if no predicted edits; recall=1 if no gold edits. F0.5 is zero when both precision and recall are zero.",
+  "caveats": [
+    "Phrase-level edit boundaries depend on difflib alignment and can count equivalent corrections differently.",
+    "JFLEG references include fluency rewrites beyond the local grammar engine scope.",
+    "Oracle reference selection and finite references mean scores are not directly comparable to published GLEU or ERRANT results.",
+    "The authored set is small; the engine was not tuned after its predictions were inspected."
+  ]
+}

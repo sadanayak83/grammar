@@ -1,0 +1,25 @@
+{
+  "captured_at": "2026-12-14T05:19:57.336Z",
+  "url": "http://127.0.0.1:5057",
+  "browser": "Chrome 158.0.8127.37 via Playwright",
+  "live_checks": [
+    "blank initial editor and example loader",
+    "POST and JSON headers",
+    "four categories with real corrections and highlights",
+    "contextual tense example",
+    "correct control unchanged",
+    "both modes available",
+    "clear resets input and output",
+    "input or mode change clears stale results",
+    "copy corrected text",
+    "empty and over-limit validation",
+    "Unicode code point count and highlighting",
+    "dynamic updates without reload",
+    "mobile 390 px and 320 px without overflow"
+  ],
+  "simulated_checks": [
+    "connection failure via browser request abort (screenshot 06)",
+    "well-formed JSON with an invalid result shape"
+  ],
+  "javascript_errors": []
+}

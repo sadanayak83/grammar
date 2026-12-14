@@ -1,0 +1,5419 @@
+{
+  "metadata": {
+    "run_started_utc": "2026-12-14T05:22:40.005296+00:00",
+    "api_url": "http://127.0.0.1:5057",
+    "engine_file_sha256": {
+      "app.py": "bf8455e8e1db6cdfeffd7a153796e09d1cbaa02f470b1753fc776c4ba363e220",
+      "engine.py": "e24367aa5bcb10a746be624df2018a3b74c216894ffe72158e5a904af4f38651",
+      "server.properties": "870ceffe59b3738caa45384dc19f6fd2de80a6f7c1fe80e7504c7cf52983c31d"
+    },
+    "run_completed_utc": "2026-12-14T05:23:02.249921+00:00",
+    "requests_completed": 1610,
+    "scorer_sha256": "a5519061c28515d4bdd400efa4257393ef40919e6b526a9c215849b191fd33d0",
+    "input_sha256": {
+      "jfleg_test": "8ad046b0b1e33100abbf9b29dc824dcd03fa82a8a9a690a15ff1ec0a305a591e",
+      "authored_holdout": "48eb67c438e035e2b725d715d174ceb921c457c508cf67ca235f5fa0ae35b6fe",
+      "assignment_examples": "7ab30c9ba13013adc2b65d6530993f8ecb0171a80a1f0014fc562979ae68c15a"
+    },
+    "command": "python scripts/evaluate.py --api-url http://127.0.0.1:5057 --output /private/tmp/grammar-psa-final-evaluation.fQCt15",
+    "runtime": {
+      "python": "3.12.2",
+      "platform": "macOS-26.7.3-arm64-arm-64bit",
+      "requests": "2.32.5",
+      "flask": "3.1.2"
+    },
+    "engine_metadata": {
+      "name": "Local LanguageTool with contextual rules and application edit policy",
+      "version": "6.6",
+      "language": "en-US",
+      "training": "No training or fine-tuning performed",
+      "offset_unit": "Unicode codepoints",
+      "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+    },
+    "holdout_sha256": "48eb67c438e035e2b725d715d174ceb921c457c508cf67ca235f5fa0ae35b6fe",
+    "test_cases": {
+      "jfleg_test": 747,
+      "authored_holdout": 48,
+      "assignment_examples": 10
+    },
+    "configurations": [
+      "basic",
+      "guarded"
+    ],
+    "jfleg_limit": null,
+    "training": "No training or fine-tuning. Pre-existing local grammar library used for inference.",
+    "scorer": "Custom exact source-token-span plus replacement-token edit matching using Python difflib.SequenceMatcher(autojunk=False); not ERRANT, not M2, not GLEU.",
+    "reference_selection": "Per-sentence oracle selects reference maximizing F0.5, then TP, then minimizing FP+FN, then lowest reference index. The same optimistic policy applies to both configurations and can select different references, so gold edit totals can differ.",
+    "exact_match": "Token-sequence exact match to any reference; whitespace ignored, case and punctuation preserved.",
+    "controls": "Overcorrection denominator is explicitly authored grammatical controls only (including stylistic/informal US-English examples), not inferred JFLEG labels.",
+    "zero_denominator": "Precision=1 if no predicted edits; recall=1 if no gold edits. F0.5 is zero when both precision and recall are zero.",
+    "caveats": [
+      "Phrase-level edit boundaries depend on difflib alignment and can count equivalent corrections differently.",
+      "JFLEG references include fluency rewrites beyond the local grammar engine scope.",
+      "Oracle reference selection and finite references mean scores are not directly comparable to published GLEU or ERRANT results.",
+      "The authored set is small; the engine was not tuned after its predictions were inspected."
+    ]
+  },
+  "metrics": {
+    "basic": {
+      "jfleg_test": {
+        "sentences": 747,
+        "tp": 406,
+        "fp": 396,
+        "fn": 987,
+        "precision": 0.5062344139650873,
+        "recall": 0.2914572864321608,
+        "f0_5": 0.44120843294935874,
+        "exact_matches": 216,
+        "exact_match_accuracy": 0.2891566265060241,
+        "modified_sentences": 463,
+        "control_sentences": 0,
+        "modified_controls": 0,
+        "overcorrection_rate": null,
+        "incorrect_authored_sentences": 0,
+        "incorrect_authored_sentences_left_unchanged": 0,
+        "mean_http_ms": 19.13921462785399
+      },
+      "authored_holdout": {
+        "sentences": 48,
+        "tp": 17,
+        "fp": 8,
+        "fn": 14,
+        "precision": 0.68,
+        "recall": 0.5483870967741935,
+        "f0_5": 0.648854961832061,
+        "exact_matches": 31,
+        "exact_match_accuracy": 0.6458333333333334,
+        "modified_sentences": 25,
+        "control_sentences": 18,
+        "modified_controls": 4,
+        "overcorrection_rate": 0.2222222222222222,
+        "incorrect_authored_sentences": 30,
+        "incorrect_authored_sentences_left_unchanged": 9,
+        "mean_http_ms": 6.159922625859811
+      },
+      "assignment_examples": {
+        "sentences": 10,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f0_5": 1.0,
+        "exact_matches": 10,
+        "exact_match_accuracy": 1.0,
+        "modified_sentences": 9,
+        "control_sentences": 1,
+        "modified_controls": 0,
+        "overcorrection_rate": 0.0,
+        "incorrect_authored_sentences": 9,
+        "incorrect_authored_sentences_left_unchanged": 0,
+        "mean_http_ms": 5.761104199336842
+      }
+    },
+    "guarded": {
+      "jfleg_test": {
+        "sentences": 747,
+        "tp": 79,
+        "fp": 61,
+        "fn": 1236,
+        "precision": 0.5642857142857143,
+        "recall": 0.06007604562737642,
+        "f0_5": 0.2106666666666666,
+        "exact_matches": 187,
+        "exact_match_accuracy": 0.250334672021419,
+        "modified_sentences": 116,
+        "control_sentences": 0,
+        "modified_controls": 0,
+        "overcorrection_rate": null,
+        "incorrect_authored_sentences": 0,
+        "incorrect_authored_sentences_left_unchanged": 0,
+        "mean_http_ms": 9.075107029779444
+      },
+      "authored_holdout": {
+        "sentences": 48,
+        "tp": 16,
+        "fp": 5,
+        "fn": 15,
+        "precision": 0.7619047619047619,
+        "recall": 0.5161290322580645,
+        "f0_5": 0.6956521739130435,
+        "exact_matches": 33,
+        "exact_match_accuracy": 0.6875,
+        "modified_sentences": 21,
+        "control_sentences": 18,
+        "modified_controls": 1,
+        "overcorrection_rate": 0.05555555555555555,
+        "incorrect_authored_sentences": 30,
+        "incorrect_authored_sentences_left_unchanged": 10,
+        "mean_http_ms": 4.0428385642978055
+      },
+      "assignment_examples": {
+        "sentences": 10,
+        "tp": 9,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f0_5": 1.0,
+        "exact_matches": 10,
+        "exact_match_accuracy": 1.0,
+        "modified_sentences": 9,
+        "control_sentences": 1,
+        "modified_controls": 0,
+        "overcorrection_rate": 0.0,
+        "incorrect_authored_sentences": 9,
+        "incorrect_authored_sentences_left_unchanged": 0,
+        "mean_http_ms": 4.144691696274094
+      }
+    }
+  },
+  "category_metrics": {
+    "basic": {
+      "Subject-verb agreement": {
+        "sentences": 8,
+        "tp": 5,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.625,
+        "f0_5": 0.8928571428571429,
+        "exact_matches": 5,
+        "exact_match_accuracy": 0.625,
+        "modified_sentences": 5,
+        "control_sentences": 0,
+        "modified_controls": 0,
+        "overcorrection_rate": null,
+        "incorrect_authored_sentences": 8,
+        "incorrect_authored_sentences_left_unchanged": 3,
+        "mean_http_ms": 6.39620299989474
+      },
+      "Verb tense and aspect": {
+        "sentences": 8,
+        "tp": 4,
+        "fp": 1,
+        "fn": 4,
+        "precision": 0.8,
+        "recall": 0.5,
+        "f0_5": 0.7142857142857143,
+        "exact_matches": 4,
+        "exact_match_accuracy": 0.5,
+        "modified_sentences": 5,
+        "control_sentences": 0,
+        "modified_controls": 0,
+        "overcorrection_rate": null,
+        "incorrect_authored_sentences": 8,
+        "incorrect_authored_sentences_left_unchanged": 3,
+        "mean_http_ms": 6.3463539991062135
+      },
+      "Article and determiner errors": {
+        "sentences": 8,
+        "tp": 4,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f0_5": 0.6666666666666666,
+        "exact_matches": 6,
+        "exact_match_accuracy": 0.75,
+        "modified_sentences": 6,
+        "control_sentences": 2,
+        "modified_controls": 0,
+        "overcorrection_rate": 0.0,
+        "incorrect_authored_sentences": 6,
+        "incorrect_authored_sentences_left_unchanged": 0,
+        "mean_http_ms": 5.775197496404871
+      },
+      "Preposition errors": {
+        "sentences": 8,
+        "tp": 4,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.8,
+        "recall": 0.4444444444444444,
+        "f0_5": 0.6896551724137931,
+        "exact_matches": 4,
+        "exact_match_accuracy": 0.5,
+        "modified_sentences": 5,
+        "control_sentences": 0,
+        "modified_controls": 0,
+        "overcorrection_rate": null,
+        "incorrect_authored_sentences": 8,
+        "incorrect_authored_sentences_left_unchanged": 3,
+        "mean_http_ms": 6.374624874297297
+      },
+      "Correct control": {
+        "sentences": 16,
+        "tp": 0,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 1.0,
+        "f0_5": 0.0,
+        "exact_matches": 12,
+        "exact_match_accuracy": 0.75,
+        "modified_sentences": 4,
+        "control_sentences": 16,
+        "modified_controls": 4,
+        "overcorrection_rate": 0.25,
+        "incorrect_authored_sentences": 0,
+        "incorrect_authored_sentences_left_unchanged": 0,
+        "mean_http_ms": 6.033578192727873
+      }
+    },
+    "guarded": {
+      "Subject-verb agreement": {
+        "sentences": 8,
+        "tp": 5,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.625,
+        "f0_5": 0.8928571428571429,
+        "exact_matches": 5,
+        "exact_match_accuracy": 0.625,
+        "modified_sentences": 5,
+        "control_sentences": 0,
+        "modified_controls": 0,
+        "overcorrection_rate": null,
+        "incorrect_authored_sentences": 8,
+        "incorrect_authored_sentences_left_unchanged": 3,
+        "mean_http_ms": 4.471750005905051
+      },
+      "Verb tense and aspect": {
+        "sentences": 8,
+        "tp": 3,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.75,
+        "recall": 0.375,
+        "f0_5": 0.625,
+        "exact_matches": 3,
+        "exact_match_accuracy": 0.375,
+        "modified_sentences": 4,
+        "control_sentences": 0,
+        "modified_controls": 0,
+        "overcorrection_rate": null,
+        "incorrect_authored_sentences": 8,
+        "incorrect_authored_sentences_left_unchanged": 4,
+        "mean_http_ms": 4.577234503813088
+      },
+      "Article and determiner errors": {
+        "sentences": 8,
+        "tp": 4,
+        "fp": 2,
+        "fn": 2,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f0_5": 0.6666666666666666,
+        "exact_matches": 6,
+        "exact_match_accuracy": 0.75,
+        "modified_sentences": 6,
+        "control_sentences": 2,
+        "modified_controls": 0,
+        "overcorrection_rate": 0.0,
+        "incorrect_authored_sentences": 6,
+        "incorrect_authored_sentences_left_unchanged": 0,
+        "mean_http_ms": 4.596859376761131
+      },
+      "Preposition errors": {
+        "sentences": 8,
+        "tp": 4,
+        "fp": 1,
+        "fn": 5,
+        "precision": 0.8,
+        "recall": 0.4444444444444444,
+        "f0_5": 0.6896551724137931,
+        "exact_matches": 4,
+        "exact_match_accuracy": 0.5,
+        "modified_sentences": 5,
+        "control_sentences": 0,
+        "modified_controls": 0,
+        "overcorrection_rate": null,
+        "incorrect_authored_sentences": 8,
+        "incorrect_authored_sentences_left_unchanged": 3,
+        "mean_http_ms": 3.938130379538052
+      },
+      "Correct control": {
+        "sentences": 16,
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 1.0,
+        "f0_5": 0.0,
+        "exact_matches": 15,
+        "exact_match_accuracy": 0.9375,
+        "modified_sentences": 1,
+        "control_sentences": 16,
+        "modified_controls": 1,
+        "overcorrection_rate": 0.0625,
+        "incorrect_authored_sentences": 0,
+        "incorrect_authored_sentences_left_unchanged": 0,
+        "mean_http_ms": 3.336528559884755
+      }
+    }
+  },
+  "comparison": [
+    {
+      "mode": "basic",
+      "dataset": "jfleg_test",
+      "sentences": 747,
+      "tp": 406,
+      "fp": 396,
+      "fn": 987,
+      "precision": 0.5062344139650873,
+      "recall": 0.2914572864321608,
+      "f0_5": 0.44120843294935874,
+      "exact_matches": 216,
+      "exact_match_accuracy": 0.2891566265060241,
+      "modified_sentences": 463,
+      "control_sentences": 0,
+      "modified_controls": 0,
+      "overcorrection_rate": null,
+      "incorrect_authored_sentences": 0,
+      "incorrect_authored_sentences_left_unchanged": 0,
+      "mean_http_ms": 19.13921462785399
+    },
+    {
+      "mode": "basic",
+      "dataset": "authored_holdout",
+      "sentences": 48,
+      "tp": 17,
+      "fp": 8,
+      "fn": 14,
+      "precision": 0.68,
+      "recall": 0.5483870967741935,
+      "f0_5": 0.648854961832061,
+      "exact_matches": 31,
+      "exact_match_accuracy": 0.6458333333333334,
+      "modified_sentences": 25,
+      "control_sentences": 18,
+      "modified_controls": 4,
+      "overcorrection_rate": 0.2222222222222222,
+      "incorrect_authored_sentences": 30,
+      "incorrect_authored_sentences_left_unchanged": 9,
+      "mean_http_ms": 6.159922625859811
+    },
+    {
+      "mode": "basic",
+      "dataset": "assignment_examples",
+      "sentences": 10,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f0_5": 1.0,
+      "exact_matches": 10,
+      "exact_match_accuracy": 1.0,
+      "modified_sentences": 9,
+      "control_sentences": 1,
+      "modified_controls": 0,
+      "overcorrection_rate": 0.0,
+      "incorrect_authored_sentences": 9,
+      "incorrect_authored_sentences_left_unchanged": 0,
+      "mean_http_ms": 5.761104199336842
+    },
+    {
+      "mode": "guarded",
+      "dataset": "jfleg_test",
+      "sentences": 747,
+      "tp": 79,
+      "fp": 61,
+      "fn": 1236,
+      "precision": 0.5642857142857143,
+      "recall": 0.06007604562737642,
+      "f0_5": 0.2106666666666666,
+      "exact_matches": 187,
+      "exact_match_accuracy": 0.250334672021419,
+      "modified_sentences": 116,
+      "control_sentences": 0,
+      "modified_controls": 0,
+      "overcorrection_rate": null,
+      "incorrect_authored_sentences": 0,
+      "incorrect_authored_sentences_left_unchanged": 0,
+      "mean_http_ms": 9.075107029779444
+    },
+    {
+      "mode": "guarded",
+      "dataset": "authored_holdout",
+      "sentences": 48,
+      "tp": 16,
+      "fp": 5,
+      "fn": 15,
+      "precision": 0.7619047619047619,
+      "recall": 0.5161290322580645,
+      "f0_5": 0.6956521739130435,
+      "exact_matches": 33,
+      "exact_match_accuracy": 0.6875,
+      "modified_sentences": 21,
+      "control_sentences": 18,
+      "modified_controls": 1,
+      "overcorrection_rate": 0.05555555555555555,
+      "incorrect_authored_sentences": 30,
+      "incorrect_authored_sentences_left_unchanged": 10,
+      "mean_http_ms": 4.0428385642978055
+    },
+    {
+      "mode": "guarded",
+      "dataset": "assignment_examples",
+      "sentences": 10,
+      "tp": 9,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f0_5": 1.0,
+      "exact_matches": 10,
+      "exact_match_accuracy": 1.0,
+      "modified_sentences": 9,
+      "control_sentences": 1,
+      "modified_controls": 0,
+      "overcorrection_rate": 0.0,
+      "incorrect_authored_sentences": 9,
+      "incorrect_authored_sentences_left_unchanged": 0,
+      "mean_http_ms": 4.144691696274094
+    }
+  ],
+  "failure_candidates": {
+    "basic": {
+      "missed_error_candidates": [
+        {
+          "id": "jfleg-test-0001",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "New and new technology has been introduced to the society .",
+          "references": [
+            "New technology has been introduced to society .",
+            "New technology has been introduced into the society .",
+            "Newer and newer technology has been introduced into society .",
+            "Newer and newer technology has been introduced to the society ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "New and new technology has been introduced to the society.",
+          "http_ms": 28.594167000846937,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              1,
+              3,
+              []
+            ],
+            [
+              8,
+              9,
+              []
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 57,
+              "end": 59,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 57,
+              "corrected_end": 58,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0004",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "While the travel company will most likely show them some interesting sites in order for their customers to advertise for their company to their family and friends , it is highly unlikely , that the company will tell about the sites that were not included in the tour -- for example due to entrance fees that would make the total package price overly expensive .",
+          "references": [
+            "While the travel company will most likely show them some interesting sites in order for their customers to advertise for their company to their family and friends , it is highly unlikely that the company will tell about the sites that were not included in the tour -- for example due to entrance fees that would make the total package price overly expensive .",
+            "While the travel company will most likely show them some interesting sites in order to advertise their company to their family and friends , it is highly unlikely that the company will advertise the sites that were not included in the tour -- for example , due to entrance fees that would make the total package price overly expensive .",
+            "While the travel company will most likely show them some interesting sites in order for their customers to advertise their company to their family and friends , it is highly unlikely that the company will tell them about sites that were not included in the tour -- for example , due to entrance fees that would make the total package price overly expensive .",
+            "While the travel company will most likely show their customers some interesting sites in order for them to advertise by word of mouth , it is highly unlikely that the company will tell them about sites that were not included in the tour -- for example , those with entrance fees that would make the total package price overly expensive ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "While the travel company will most likely show them some interesting sites in order for their customers to advertise for their company to their family and friends, it is highly unlikely, that the company will tell about the sites that were not included in the tour -- for example due to entrance fees that would make the total package price overly expensive.",
+          "http_ms": 44.133582996437326,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              32,
+              33,
+              []
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 162,
+              "end": 164,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 162,
+              "corrected_end": 163,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 186,
+              "end": 188,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 185,
+              "corrected_end": 186,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 359,
+              "end": 361,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 357,
+              "corrected_end": 358,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0005",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Disadvantage is parking their car is very difficult .",
+          "references": [
+            "A disadvantage is that parking their cars is very difficult .",
+            "A disadvantage is that parking their car is very difficult .",
+            "The disadvantage is that parking their car is very difficult .",
+            "The disadvantage is that parking their car is very difficult ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "Disadvantage is parking their car is very difficult.",
+          "http_ms": 15.870540984906256,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "selected_reference": 1,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "A",
+                "disadvantage"
+              ]
+            ],
+            [
+              2,
+              2,
+              [
+                "that"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 51,
+              "end": 53,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 51,
+              "corrected_end": 52,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0006",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Bigger farming are use more chemical product and substance to feed fish .",
+          "references": [
+            "Bigger farming is using more chemical products and substances to feed fish .",
+            "Big farming are using more chemical products and substances to feed fish .",
+            "Bigger farms are using more chemical products and substances to feed fish .",
+            "Bigger farms are using more chemical products and substances to feed fish ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "Bigger farming are use more chemical product and substance to feed fish.",
+          "http_ms": 13.411292020464316,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              2,
+              4,
+              [
+                "is",
+                "using"
+              ]
+            ],
+            [
+              6,
+              7,
+              [
+                "products"
+              ]
+            ],
+            [
+              8,
+              9,
+              [
+                "substances"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 71,
+              "end": 73,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 71,
+              "corrected_end": 72,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0010",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Nevertheless , this city is having a big change .",
+          "references": [
+            "Nevertheless , this city is going through a big change .",
+            "Nevertheless , this city is experiencing a big change .",
+            "Nevertheless , this city is undergoing a big change .",
+            "Nevertheless , this city is undergoing a big change ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "Nevertheless, this city is having a big change.",
+          "http_ms": 19.972832989878953,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              5,
+              6,
+              [
+                "going",
+                "through"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 12,
+              "end": 14,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 12,
+              "corrected_end": 13,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 47,
+              "end": 49,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 46,
+              "corrected_end": 47,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0022",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "When these people create their new ideas others often look very strange on them .",
+          "references": [
+            "When these people create their new ideas , others often look very strange to them .",
+            "When these people create their new ideas others often look very strangely on them .",
+            "When these people create new ideas others often look very strange at them .",
+            "When these people create new ideas , others often look very strangely at them ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "When these people create their new ideas others often look very strange on them.",
+          "http_ms": 18.730125011643395,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 1,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              11,
+              12,
+              [
+                "strangely"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 79,
+              "end": 81,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 79,
+              "corrected_end": 80,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0037",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "However , I strongly maintained that traveling by their own gives a lot of advantages .",
+          "references": [
+            "However , I strongly maintain that traveling by their own has a lot of advantages .",
+            "However , I strongly maintained that traveling by their own gives them a lot of advantages .",
+            "However , I strongly maintain that traveling on their own gives them a lot of advantages .",
+            "However , I strongly maintained that traveling on their own had a lot of advantages ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "However, I strongly maintained that traveling by their own gives a lot of advantages.",
+          "http_ms": 15.227583004161716,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 1,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              11,
+              11,
+              [
+                "them"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 7,
+              "end": 9,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 7,
+              "corrected_end": 8,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 85,
+              "end": 87,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 84,
+              "corrected_end": 85,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0040",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "I cast doubt that twenty years is too short time to prove the problem .",
+          "references": [
+            "I doubt that twenty years is too short of a time to prove the problem .",
+            "I cast doubt that twenty years is too short to prove the problem .",
+            "I cast doubt that twenty years is too short of a time to prove the problem .",
+            "I doubt that twenty years is too short of a time to solve the problem ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "I cast doubt that twenty years is too short time to prove the problem.",
+          "http_ms": 13.957833987660706,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 1,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              9,
+              10,
+              []
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 69,
+              "end": 71,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 69,
+              "corrected_end": 70,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0043",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "To resolve this problem , the governments of the cities are likely to improve the public transportation system by building new subway system and adding more lines for buses .",
+          "references": [
+            "To solve this problem , city governments are likely to improve public transportation systems by building new subway systems and adding more bus lines .",
+            "To resolve this problem , the city governments are likely to improve the public transportation system by building new subways and adding bus lines .",
+            "To resolve this problem , the governments of the cities are likely to improve the public transportation systems by building new subway systems and adding more lines for buses .",
+            "To resolve this problem , city governments are likely to improve the public transportation system by building new subway systems and adding more bus lines ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "To resolve this problem, the governments of the cities are likely to improve the public transportation system by building new subway system and adding more lines for buses.",
+          "http_ms": 18.366375006735325,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "selected_reference": 2,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              17,
+              18,
+              [
+                "systems"
+              ]
+            ],
+            [
+              22,
+              23,
+              [
+                "systems"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 23,
+              "end": 25,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 23,
+              "corrected_end": 24,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 172,
+              "end": 174,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 171,
+              "corrected_end": 172,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0046",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "For example , if you understand the idea that all diseases , caused by microorganisms , are treated with the antibiotics , you will never use antidepressants .",
+          "references": [
+            "For example , if you understand the idea that all diseases , caused by micro organisms , are treated with antibiotics , you will never use antidepressants .",
+            "For example , if you understand the idea that all diseases are caused by microorganisms and are treated with antibiotics , you will never use antidepressants .",
+            "For example , if you understand the idea that all diseases caused by microorganisms are treated with antibiotics , you will never use antidepressants .",
+            "For example , if you understand the idea that all diseases caused by microorganisms are treated with the antibiotics , you will never use antidepressants ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "For example, if you understand the idea that all diseases, caused by microorganisms, are treated with the antibiotics, you will never use antidepressants.",
+          "http_ms": 19.612375006545335,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              14,
+              15,
+              [
+                "micro",
+                "organisms"
+              ]
+            ],
+            [
+              19,
+              20,
+              []
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 11,
+              "end": 13,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 11,
+              "corrected_end": 12,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 58,
+              "end": 60,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 57,
+              "corrected_end": 58,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 85,
+              "end": 87,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 83,
+              "corrected_end": 84,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 120,
+              "end": 122,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 117,
+              "corrected_end": 118,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 157,
+              "end": 159,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 153,
+              "corrected_end": 154,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0053",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "We have a lot of paper have to write .",
+          "references": [
+            "We have a lot of papers to write .",
+            "We have a lot of papers we have to write .",
+            "We have a lot of papers we have to write .",
+            "We have a lot of papers to write ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "We have a lot of paper have to write.",
+          "http_ms": 11.73854200169444,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              5,
+              7,
+              [
+                "papers"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 36,
+              "end": 38,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 36,
+              "corrected_end": 37,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0056",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "This inadequate amount of fuel force us to use less cars .",
+          "references": [
+            "This inadequate amount of fuel forces us to use less cars .",
+            "This inadequate amount of fuel forces us to use less cars .",
+            "The inadequate amount of fuel forces us to use cars less .",
+            "This inadequate amount of fuel forces us to use cars less ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "This inadequate amount of fuel force us to use less cars.",
+          "http_ms": 21.89800000633113,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              5,
+              6,
+              [
+                "forces"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 56,
+              "end": 58,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 56,
+              "corrected_end": 57,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        }
+      ],
+      "unmatched_edit_candidates": [
+        {
+          "id": "jfleg-test-0009",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Secondly , chimp can also present the capability for grammer which means it can demonstrate the ability to combine words and be able to use grammatical constructions .",
+          "references": [
+            "Secondly , chimps are also capable of learning grammar , meaning they can demonstrate the ability to combine words and utilize grammatical constructions .",
+            "Secondly , chimp can also present the capability for grammar , which means it can demonstrate the ability to combine words and be able to use grammatical constructions .",
+            "Secondly , a chimp can also show the capability for grammar , which means it can demonstrate the ability to combine words and use grammatical constructions .",
+            "Secondly , chimps can also present the capability for grammar , which means they demonstrate the ability to combine words and use grammatical constructions ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "Secondly, chimp can also present the capability for grammar which means it can demonstrate the ability to combine words and be able to use grammatical constructions.",
+          "http_ms": 39.06412501237355,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "selected_reference": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              9,
+              10,
+              [
+                "grammar"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              9,
+              10,
+              [
+                "grammar",
+                ","
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Punctuation and typography",
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 8,
+              "end": 10,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 8,
+              "corrected_end": 9,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 53,
+              "end": 60,
+              "original": "grammer",
+              "replacement": "grammar",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 52,
+              "corrected_end": 59,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 165,
+              "end": 167,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 164,
+              "corrected_end": 165,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0011",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "I think to learn facts is only an evidence if the students can work hard and if they are able to keep every detailled information as tought , but it 's definitly not an evidence for their intelligence .",
+          "references": [
+            "I think to learn facts is only evidence if the students can work hard and if they are able to keep every detailed information taught , but it 's definitely not evidence of their intelligence .",
+            "I think to learn facts is only effective if the students can work hard and they are able to keep every detailed information as taught , but it 's definitely not a measure of their intelligence .",
+            "I think that to learn facts is only proof that the students can work hard and that they are able to retain detailed information they are taught , but it 's definitely not proof of their intelligence .",
+            "I think learning facts is only evidence of whether students can work hard and if they are able to retain every detail of information they are taught , but it 's definitely not evidence of their intelligence ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "I think to learn facts is only an evidence if the students can work hard and if they are able to keep every detailed information as thought, but it's definitely not an evidence for their intelligence.",
+          "http_ms": 72.06225002300926,
+          "tp": 1,
+          "fp": 2,
+          "fn": 5,
+          "selected_reference": 0,
+          "precision": 0.3333333333333333,
+          "recall": 0.16666666666666666,
+          "f0_5": 0.27777777777777773,
+          "predicted_edits": [
+            [
+              23,
+              24,
+              [
+                "detailed"
+              ]
+            ],
+            [
+              26,
+              27,
+              [
+                "thought"
+              ]
+            ],
+            [
+              29,
+              33,
+              [
+                "it's",
+                "definitely"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              7,
+              8,
+              []
+            ],
+            [
+              23,
+              24,
+              [
+                "detailed"
+              ]
+            ],
+            [
+              25,
+              27,
+              [
+                "taught"
+              ]
+            ],
+            [
+              32,
+              33,
+              [
+                "definitely"
+              ]
+            ],
+            [
+              34,
+              35,
+              []
+            ],
+            [
+              36,
+              37,
+              [
+                "of"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Punctuation and typography",
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 108,
+              "end": 117,
+              "original": "detailled",
+              "replacement": "detailed",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 108,
+              "corrected_end": 116,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 133,
+              "end": 139,
+              "original": "tought",
+              "replacement": "thought",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 132,
+              "corrected_end": 139,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 139,
+              "end": 141,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 139,
+              "corrected_end": 140,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 146,
+              "end": 151,
+              "original": "it 's",
+              "replacement": "it's",
+              "category": "Punctuation and typography",
+              "explanation": "There probably shouldn’t be a space before the apostrophe.",
+              "rule_id": "APOS_SPACE_CONTRACTION",
+              "corrected_start": 145,
+              "corrected_end": 149,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 152,
+              "end": 161,
+              "original": "definitly",
+              "replacement": "definitely",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 150,
+              "corrected_end": 160,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 200,
+              "end": 202,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 199,
+              "corrected_end": 200,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0013",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "So , if i have alot of information about this subject , i will taulk too much with knowledge but if i have general information for this subject , i will talk about this subjec with my limited knowlege and this case may be make me shame like when my brother asked me about some thing but i have not alot of information about this thing .",
+          "references": [
+            "So , if I have a lot of information about this subject , I will talk a lot with knowledge but if I have general information for this subject , I will talk about this subject with my limited knowledge and this case may make me shameful like when my brother asked me about some thing but I did not have a lot of information about this thing .",
+            "So , if I have a lot of information about this subject , I will talk with too much knowledge but if I have only general information for this subject , I will talk with only my limited knowledge and in this case may be ashamed like when my brother asked me about something but I did not have a lot of information on the subject .",
+            "So if I have a lot of information about a subject , then I will talk with too much knowledge , but if i have just general information about the subject , then I will talk about it with my limited knowledge , and this may cause me shame , like when my brother asked me about something but I did not have a lot of information about the subject .",
+            "So , if I have a lot of information about this subject , I will talk too much because of that knowledge , but if I only have general information about it , I will convey my limited knowledge and this may make me feel ashamed , like when my brother asked me about something that I did n't have a lot of information about ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "So, if I have a lot of information about this subject, I will talk too much with knowledge but if I have general information for this subject, I will talk about this subject with my limited knowledge and this case may be make me shame like when my brother asked me about something but I have not a lot of information about this thing.",
+          "http_ms": 80.20241701160558,
+          "tp": 7,
+          "fp": 4,
+          "fn": 5,
+          "selected_reference": 0,
+          "precision": 0.6363636363636364,
+          "recall": 0.5833333333333334,
+          "f0_5": 0.625,
+          "predicted_edits": [
+            [
+              3,
+              4,
+              [
+                "I"
+              ]
+            ],
+            [
+              5,
+              6,
+              [
+                "a",
+                "lot"
+              ]
+            ],
+            [
+              12,
+              13,
+              [
+                "I"
+              ]
+            ],
+            [
+              14,
+              15,
+              [
+                "talk"
+              ]
+            ],
+            [
+              21,
+              22,
+              [
+                "I"
+              ]
+            ],
+            [
+              29,
+              30,
+              [
+                "I"
+              ]
+            ],
+            [
+              34,
+              35,
+              [
+                "subject"
+              ]
+            ],
+            [
+              38,
+              39,
+              [
+                "knowledge"
+              ]
+            ],
+            [
+              54,
+              56,
+              [
+                "something"
+              ]
+            ],
+            [
+              57,
+              58,
+              [
+                "I"
+              ]
+            ],
+            [
+              60,
+              61,
+              [
+                "a",
+                "lot"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              3,
+              4,
+              [
+                "I"
+              ]
+            ],
+            [
+              5,
+              6,
+              [
+                "a",
+                "lot"
+              ]
+            ],
+            [
+              12,
+              13,
+              [
+                "I"
+              ]
+            ],
+            [
+              14,
+              17,
+              [
+                "talk",
+                "a",
+                "lot"
+              ]
+            ],
+            [
+              21,
+              22,
+              [
+                "I"
+              ]
+            ],
+            [
+              29,
+              30,
+              [
+                "I"
+              ]
+            ],
+            [
+              34,
+              35,
+              [
+                "subject"
+              ]
+            ],
+            [
+              38,
+              39,
+              [
+                "knowledge"
+              ]
+            ],
+            [
+              43,
+              44,
+              []
+            ],
+            [
+              46,
+              47,
+              [
+                "shameful"
+              ]
+            ],
+            [
+              57,
+              58,
+              [
+                "I",
+                "did",
+                "not"
+              ]
+            ],
+            [
+              59,
+              61,
+              [
+                "a",
+                "lot"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement",
+            "Punctuation and typography",
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 2,
+              "end": 4,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 2,
+              "corrected_end": 3,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 8,
+              "end": 9,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 7,
+              "corrected_end": 8,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 15,
+              "end": 19,
+              "original": "alot",
+              "replacement": "a lot",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 14,
+              "corrected_end": 19,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 53,
+              "end": 55,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 53,
+              "corrected_end": 54,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 56,
+              "end": 57,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 55,
+              "corrected_end": 56,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 63,
+              "end": 68,
+              "original": "taulk",
+              "replacement": "talk",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 62,
+              "corrected_end": 66,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 100,
+              "end": 101,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 98,
+              "corrected_end": 99,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 143,
+              "end": 145,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 141,
+              "corrected_end": 142,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 146,
+              "end": 147,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 143,
+              "corrected_end": 144,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 169,
+              "end": 175,
+              "original": "subjec",
+              "replacement": "subject",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 166,
+              "corrected_end": 173,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 192,
+              "end": 200,
+              "original": "knowlege",
+              "replacement": "knowledge",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 190,
+              "corrected_end": 199,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 272,
+              "end": 282,
+              "original": "some thing",
+              "replacement": "something",
+              "category": "Spelling",
+              "explanation": "Did you mean “something”?",
+              "rule_id": "ANY_BODY",
+              "corrected_start": 271,
+              "corrected_end": 280,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 287,
+              "end": 288,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 285,
+              "corrected_end": 286,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 298,
+              "end": 302,
+              "original": "alot",
+              "replacement": "a lot",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 296,
+              "corrected_end": 301,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 334,
+              "end": 336,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 333,
+              "corrected_end": 334,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0014",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "becuse if i see some one did somthing to may safe me time and engy and it wok 's i will do it .",
+          "references": [
+            "Because if I see someone did something that may save me time and energy and it works , I will do it .",
+            "Because if I see that someone did something that may save me time and energy and it works I will also do it .",
+            "Because if I see someone did something to save me time and energy and it works , I will do it .",
+            "If I see that someone did something that may save me me time and energy , and it works , then I will do it too ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "Because if I see someone did something to May save me time and envy and its wok's I will do it.",
+          "http_ms": 39.341791998595,
+          "tp": 4,
+          "fp": 3,
+          "fn": 3,
+          "selected_reference": 2,
+          "precision": 0.5714285714285714,
+          "recall": 0.5714285714285714,
+          "f0_5": 0.5714285714285714,
+          "predicted_edits": [
+            [
+              0,
+              1,
+              [
+                "Because"
+              ]
+            ],
+            [
+              2,
+              3,
+              [
+                "I"
+              ]
+            ],
+            [
+              4,
+              6,
+              [
+                "someone"
+              ]
+            ],
+            [
+              7,
+              8,
+              [
+                "something"
+              ]
+            ],
+            [
+              9,
+              11,
+              [
+                "May",
+                "save"
+              ]
+            ],
+            [
+              14,
+              15,
+              [
+                "envy"
+              ]
+            ],
+            [
+              16,
+              21,
+              [
+                "its",
+                "wok's",
+                "I"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "Because"
+              ]
+            ],
+            [
+              2,
+              3,
+              [
+                "I"
+              ]
+            ],
+            [
+              4,
+              6,
+              [
+                "someone"
+              ]
+            ],
+            [
+              7,
+              8,
+              [
+                "something"
+              ]
+            ],
+            [
+              9,
+              11,
+              [
+                "save"
+              ]
+            ],
+            [
+              14,
+              15,
+              [
+                "energy"
+              ]
+            ],
+            [
+              17,
+              21,
+              [
+                "works",
+                ",",
+                "I"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement",
+            "Punctuation and typography",
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 0,
+              "end": 6,
+              "original": "becuse",
+              "replacement": "Because",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 0,
+              "corrected_end": 7,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 10,
+              "end": 11,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 11,
+              "corrected_end": 12,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 16,
+              "end": 24,
+              "original": "some one",
+              "replacement": "someone",
+              "category": "Spelling",
+              "explanation": "Did you mean “someone”?",
+              "rule_id": "ANY_BODY",
+              "corrected_start": 17,
+              "corrected_end": 24,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 29,
+              "end": 37,
+              "original": "somthing",
+              "replacement": "something",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 29,
+              "corrected_end": 38,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 41,
+              "end": 44,
+              "original": "may",
+              "replacement": "May",
+              "category": "Spelling",
+              "explanation": "Did you mean the month “May” (capitalized) or “my”?",
+              "rule_id": "MAY_MANY_MY",
+              "corrected_start": 42,
+              "corrected_end": 45,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 45,
+              "end": 49,
+              "original": "safe",
+              "replacement": "save",
+              "category": "Spelling",
+              "explanation": "The word “safe” is an adjective/noun. Did you mean the verb “save”?",
+              "rule_id": "SAVE_SAFE",
+              "corrected_start": 46,
+              "corrected_end": 50,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 62,
+              "end": 66,
+              "original": "engy",
+              "replacement": "envy",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 63,
+              "corrected_end": 67,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 71,
+              "end": 73,
+              "original": "it",
+              "replacement": "its",
+              "category": "Pronoun agreement",
+              "explanation": "It seems that the possessive pronoun “its” fits better in this context. Please verify.",
+              "rule_id": "IT_ITS",
+              "corrected_start": 72,
+              "corrected_end": 75,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 74,
+              "end": 80,
+              "original": "wok 's",
+              "replacement": "wok's",
+              "category": "Punctuation and typography",
+              "explanation": "There probably shouldn’t be a space before the apostrophe.",
+              "rule_id": "APOS_SPACE_CONTRACTION",
+              "corrected_start": 76,
+              "corrected_end": 81,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 81,
+              "end": 82,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 82,
+              "corrected_end": 83,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 93,
+              "end": 95,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 94,
+              "corrected_end": 95,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0020",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "That is why calculated risks , as one could call them , are the predecessors of big success , because they get people 's attention by giving people new options .",
+          "references": [
+            "That is why calculated risks , as one could call them , are the predecessors of big success , because they get people 's attention by giving people new options .",
+            "That is why calculated risks , as one could call them , are the predecessors of big success , because they get people 's attention by giving people new options .",
+            "That is why calculated risks , as one could call them , are the predecessors of big success , because they get people 's attention by giving people new options .",
+            "Calculated risks , as one could call them , are the predecessors of big success because they get people 's attention by giving them new options ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "That is why calculated risks, as one could call them, are the predecessors of big success, because they get people's attention by giving people new options.",
+          "http_ms": 20.668957993621007,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              22,
+              25,
+              [
+                "people's"
+              ]
+            ]
+          ],
+          "gold_edits": [],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 28,
+              "end": 30,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 28,
+              "corrected_end": 29,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 53,
+              "end": 55,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 52,
+              "corrected_end": 53,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 91,
+              "end": 93,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 89,
+              "corrected_end": 90,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 111,
+              "end": 120,
+              "original": "people 's",
+              "replacement": "people's",
+              "category": "Punctuation and typography",
+              "explanation": "There probably shouldn’t be a space before the apostrophe.",
+              "rule_id": "APOS_SPACE_CONTRACTION",
+              "corrected_start": 108,
+              "corrected_end": 116,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 159,
+              "end": 161,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 155,
+              "corrected_end": 156,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0025",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "If they prefer to choose cars than motor bike , that means there will be many cars .",
+          "references": [
+            "If they prefer to choose cars than motor bikes , that means there will be many cars .",
+            "If people prefer to choose cars over motorbikes , that means there will be many cars .",
+            "If they prefer to choose cars instead of motor bikes , there will be many cars .",
+            "If they prefer to choose cars over motor bikes , that means that there will be many cars ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "If they prefer to choose cars than motorbike, that means there will be many cars.",
+          "http_ms": 18.4002089954447,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              7,
+              9,
+              [
+                "motorbike"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              8,
+              9,
+              [
+                "bikes"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Other grammar",
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 35,
+              "end": 45,
+              "original": "motor bike",
+              "replacement": "motorbike",
+              "category": "Other grammar",
+              "explanation": "This is normally spelled as one word.",
+              "rule_id": "MOTOR_COMPOUNDS",
+              "corrected_start": 35,
+              "corrected_end": 44,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 45,
+              "end": 47,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 44,
+              "corrected_end": 45,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 82,
+              "end": 84,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 80,
+              "corrected_end": 81,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0026",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "That 's why he is a legend in these days and people repect him .",
+          "references": [
+            "That 's why he is a legend in these days and people respect him .",
+            "That 's why he is a legend these days and people respect him .",
+            "That 's why he is a legend in these days , and why people respect him .",
+            "That 's why he is a legend in these days and people respect him ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "That's why he is a legend in these days and people respect him.",
+          "http_ms": 19.491499988362193,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "selected_reference": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f0_5": 0.5555555555555556,
+          "predicted_edits": [
+            [
+              0,
+              3,
+              [
+                "That's"
+              ]
+            ],
+            [
+              13,
+              14,
+              [
+                "respect"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              13,
+              14,
+              [
+                "respect"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Punctuation and typography",
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 0,
+              "end": 7,
+              "original": "That 's",
+              "replacement": "That's",
+              "category": "Punctuation and typography",
+              "explanation": "There probably shouldn’t be a space before the apostrophe.",
+              "rule_id": "APOS_SPACE_CONTRACTION",
+              "corrected_start": 0,
+              "corrected_end": 6,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 52,
+              "end": 58,
+              "original": "repect",
+              "replacement": "respect",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 51,
+              "corrected_end": 58,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 62,
+              "end": 64,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 62,
+              "corrected_end": 63,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0033",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "When you`re making a tour guide trip , you already have a everything settled from the time you`re departing to the time you arrive .",
+          "references": [
+            "When you 're making a tour guide trip , you already have everything settled from the time you 're departing , to the time you arrive .",
+            "When you 're taking a trip with a tour guide , everything is already settled from the time you arrive until the time you depart .",
+            "When you 're taking a tour guide trip , you have everything settled from the time you leave to the time you arrive .",
+            "When you 're taking a trip with a tour guide , you already have everything settled , from the time you depart to the time you arrive ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "When you're making a tour guide trip, you already have a settled from the time you're departing to the time you arrive.",
+          "http_ms": 24.32383398991078,
+          "tp": 0,
+          "fp": 3,
+          "fn": 4,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              1,
+              4,
+              [
+                "you're"
+              ]
+            ],
+            [
+              14,
+              15,
+              []
+            ],
+            [
+              19,
+              22,
+              [
+                "you're"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              2,
+              3,
+              [
+                "'"
+              ]
+            ],
+            [
+              13,
+              14,
+              []
+            ],
+            [
+              20,
+              21,
+              [
+                "'"
+              ]
+            ],
+            [
+              23,
+              23,
+              [
+                ","
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Other grammar",
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 5,
+              "end": 11,
+              "original": "you`re",
+              "replacement": "you're",
+              "category": "Punctuation and typography",
+              "explanation": "An accent character was used instead of an apostrophe.",
+              "rule_id": "WRONG_APOSTROPHE",
+              "corrected_start": 5,
+              "corrected_end": 11,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 36,
+              "end": 38,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 36,
+              "corrected_end": 37,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 56,
+              "end": 68,
+              "original": "a everything",
+              "replacement": "a",
+              "category": "Other grammar",
+              "explanation": "Possible typo. Did you mean “a” or “everything”?",
+              "rule_id": "DT_PRP",
+              "corrected_start": 55,
+              "corrected_end": 56,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 91,
+              "end": 97,
+              "original": "you`re",
+              "replacement": "you're",
+              "category": "Punctuation and typography",
+              "explanation": "An accent character was used instead of an apostrophe.",
+              "rule_id": "WRONG_APOSTROPHE",
+              "corrected_start": 79,
+              "corrected_end": 85,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 130,
+              "end": 132,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 118,
+              "corrected_end": 119,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0035",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "This rebuffs the reading passage 's claim that there is no improvement .",
+          "references": [
+            "This rebuffs the reading passage 's claim that there is no improvement .",
+            "This rebuffs the reading passage 's claim that there is no improvement .",
+            "This contradicts the reading passage 's claim that there is no improvement .",
+            "This refutes the reading passage 's claim that there is no improvement ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "This rebuffs the reading passage's claim that there is no improvement.",
+          "http_ms": 22.639458009507507,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              4,
+              7,
+              [
+                "passage's"
+              ]
+            ]
+          ],
+          "gold_edits": [],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Punctuation and typography"
+          ],
+          "applied_edits": [
+            {
+              "start": 25,
+              "end": 35,
+              "original": "passage 's",
+              "replacement": "passage's",
+              "category": "Punctuation and typography",
+              "explanation": "There probably shouldn’t be a space before the apostrophe.",
+              "rule_id": "APOS_SPACE_CONTRACTION",
+              "corrected_start": 25,
+              "corrected_end": 34,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 70,
+              "end": 72,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 69,
+              "corrected_end": 70,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0036",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "As they are involved with study , they donot get enough time to look after their community .",
+          "references": [
+            "As they are involved with study , they do not get enough time to look after their community .",
+            "Because they are involved with their studies , they do n't get enough time to look after their community .",
+            "As they are involved with their studies , they do not have enough time to look after their community .",
+            "As they are involved with their studies , they do not have enough time to look after their community ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "As they are involved with study, they don't get enough time to look after their community.",
+          "http_ms": 20.772207994014025,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              8,
+              9,
+              [
+                "don't"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              8,
+              9,
+              [
+                "do",
+                "not"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Punctuation and typography",
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 31,
+              "end": 33,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 31,
+              "corrected_end": 32,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 39,
+              "end": 44,
+              "original": "donot",
+              "replacement": "don't",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 38,
+              "corrected_end": 43,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 90,
+              "end": 92,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 89,
+              "corrected_end": 90,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0038",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "The even ask themself how this kind of things did n't cross their mind .",
+          "references": [
+            "They even ask themselves how these kinds of things did n't cross their minds .",
+            "They even ask themselves how this kind of thing did n't cross their minds .",
+            "They even ask themselves how these kind of things did n't cross their mind .",
+            "They even ask themselves why this kind of thing did n't cross their mind ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "The even ask themselves how this kind of things didn't cross their mind.",
+          "http_ms": 17.69345800857991,
+          "tp": 1,
+          "fp": 1,
+          "fn": 2,
+          "selected_reference": 2,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f0_5": 0.45454545454545453,
+          "predicted_edits": [
+            [
+              3,
+              4,
+              [
+                "themselves"
+              ]
+            ],
+            [
+              9,
+              11,
+              [
+                "didn't"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "They"
+              ]
+            ],
+            [
+              3,
+              4,
+              [
+                "themselves"
+              ]
+            ],
+            [
+              5,
+              6,
+              [
+                "these"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement",
+            "Punctuation and typography",
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 13,
+              "end": 21,
+              "original": "themself",
+              "replacement": "themselves",
+              "category": "Pronoun agreement",
+              "explanation": "Generally speaking, “themself” is only acceptable when referring to a singular entity (such as the singular usage of “they”, which is the preferred pronoun for many non-binary people). If “themself” refers to a plural entity (such as “everybody”, or the standard usage of “they”), you should use “themselves”.",
+              "rule_id": "THEMSELF",
+              "corrected_start": 13,
+              "corrected_end": 23,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 46,
+              "end": 53,
+              "original": "did n't",
+              "replacement": "didn't",
+              "category": "Spelling",
+              "explanation": "Please check whether the space between ‘did’ and ‘n’t’ is correct.",
+              "rule_id": "DELETE_SPACE",
+              "corrected_start": 48,
+              "corrected_end": 54,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 70,
+              "end": 72,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 71,
+              "corrected_end": 72,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0039",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "People tends to choose other medias , and that is why litterature is in danger .",
+          "references": [
+            "People tend to choose other medias , and that is why literature is in danger .",
+            "People tend to choose other types of media and that is why literature is in danger .",
+            "People tend to choose other media types , and that is why literature is in danger .",
+            "People tend to choose other media , which is why literature is in danger ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "basic",
+          "prediction": "People tends to choose other mediae, and that is why literature is in danger.",
+          "http_ms": 32.28074999060482,
+          "tp": 1,
+          "fp": 1,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f0_5": 0.5,
+          "predicted_edits": [
+            [
+              5,
+              6,
+              [
+                "mediae"
+              ]
+            ],
+            [
+              11,
+              12,
+              [
+                "literature"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              1,
+              2,
+              [
+                "tend"
+              ]
+            ],
+            [
+              11,
+              12,
+              [
+                "literature"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Punctuation and typography",
+            "Singular and plural noun",
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 29,
+              "end": 35,
+              "original": "medias",
+              "replacement": "mediae",
+              "category": "Singular and plural noun",
+              "explanation": "Possible spelling mistake. Did you mean “mediae”, the plural form of the noun ‘media’?",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 29,
+              "corrected_end": 35,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 35,
+              "end": 37,
+              "original": " ,",
+              "replacement": ",",
+              "category": "Punctuation and typography",
+              "explanation": "Put a space after the comma, but not before the comma.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 35,
+              "corrected_end": 36,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 54,
+              "end": 65,
+              "original": "litterature",
+              "replacement": "literature",
+              "category": "Spelling",
+              "explanation": "Possible spelling mistake found.",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 53,
+              "corrected_end": 63,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 78,
+              "end": 80,
+              "original": " .",
+              "replacement": ".",
+              "category": "Punctuation and typography",
+              "explanation": "Don’t put a space before the full stop.",
+              "rule_id": "COMMA_PARENTHESIS_WHITESPACE",
+              "corrected_start": 76,
+              "corrected_end": 77,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        }
+      ],
+      "overcorrected_controls": [
+        {
+          "id": "heldout-43",
+          "source": "Independent authored challenge set",
+          "split": "heldout",
+          "text": "He is taller than me.",
+          "references": [
+            "He is taller than me."
+          ],
+          "category": "Correct control",
+          "control": true,
+          "note": "Accepted informal comparison",
+          "dataset": "authored_holdout",
+          "mode": "basic",
+          "prediction": "He is taller than I.",
+          "http_ms": 6.511625018902123,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              4,
+              5,
+              [
+                "I"
+              ]
+            ]
+          ],
+          "gold_edits": [],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement"
+          ],
+          "applied_edits": [
+            {
+              "start": 18,
+              "end": 20,
+              "original": "me",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "In formal / written English, it is recommended that you use a subject pronoun.",
+              "rule_id": "THAN_I",
+              "corrected_start": 18,
+              "corrected_end": 19,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "heldout-44",
+          "source": "Independent authored challenge set",
+          "split": "heldout",
+          "text": "I could care less about the result.",
+          "references": [
+            "I could care less about the result."
+          ],
+          "category": "Correct control",
+          "control": true,
+          "note": "Established informal American idiom; meaning should not be silently reversed",
+          "dataset": "authored_holdout",
+          "mode": "basic",
+          "prediction": "I couldn't care less about the result.",
+          "http_ms": 6.670249975286424,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              1,
+              2,
+              [
+                "couldn't"
+              ]
+            ]
+          ],
+          "gold_edits": [],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Spelling"
+          ],
+          "applied_edits": [
+            {
+              "start": 2,
+              "end": 17,
+              "original": "could care less",
+              "replacement": "couldn't care less",
+              "category": "Spelling",
+              "explanation": "Did you mean “couldn't care less”?",
+              "rule_id": "COULD_CARE_LESS",
+              "corrected_start": 2,
+              "corrected_end": 20,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "heldout-45",
+          "source": "Independent authored challenge set",
+          "split": "heldout",
+          "text": "We had a really good time at the concert.",
+          "references": [
+            "We had a really good time at the concert."
+          ],
+          "category": "Correct control",
+          "control": true,
+          "note": "Grammatical informal intensifier",
+          "dataset": "authored_holdout",
+          "mode": "basic",
+          "prediction": "We had a perfect time at the concert.",
+          "http_ms": 6.362250016536564,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              3,
+              5,
+              [
+                "perfect"
+              ]
+            ]
+          ],
+          "gold_edits": [],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Style and usage"
+          ],
+          "applied_edits": [
+            {
+              "start": 9,
+              "end": 20,
+              "original": "really good",
+              "replacement": "perfect",
+              "category": "Style and usage",
+              "explanation": "Consider using an extreme adjective for ‘good’.",
+              "rule_id": "EXTREME_ADJECTIVES",
+              "corrected_start": 9,
+              "corrected_end": 16,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "heldout-47",
+          "source": "Independent authored challenge set",
+          "split": "heldout",
+          "text": "She described the result as very unique.",
+          "references": [
+            "She described the result as very unique."
+          ],
+          "category": "Correct control",
+          "control": true,
+          "note": "Grammatical intensifier; stylistic preferences are not grammar errors",
+          "dataset": "authored_holdout",
+          "mode": "basic",
+          "prediction": "She described the result as unique.",
+          "http_ms": 5.450000026030466,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              5,
+              6,
+              []
+            ]
+          ],
+          "gold_edits": [],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Style and usage"
+          ],
+          "applied_edits": [
+            {
+              "start": 28,
+              "end": 39,
+              "original": "very unique",
+              "replacement": "unique",
+              "category": "Style and usage",
+              "explanation": "Consider using “unique”.",
+              "rule_id": "VERY_UNIQUE",
+              "corrected_start": 28,
+              "corrected_end": 34,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        }
+      ],
+      "interpretation": "Unmatched edits can be valid alternatives absent from references. A human must review them before labeling them incorrect or meaning-changing. Missed and overcorrection candidates are judged against the stated reference/control annotation."
+    },
+    "guarded": {
+      "missed_error_candidates": [
+        {
+          "id": "jfleg-test-0001",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "New and new technology has been introduced to the society .",
+          "references": [
+            "New technology has been introduced to society .",
+            "New technology has been introduced into the society .",
+            "Newer and newer technology has been introduced into society .",
+            "Newer and newer technology has been introduced to the society ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "New and new technology has been introduced to the society .",
+          "http_ms": 5.824082996696234,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              1,
+              3,
+              []
+            ],
+            [
+              8,
+              9,
+              []
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0004",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "While the travel company will most likely show them some interesting sites in order for their customers to advertise for their company to their family and friends , it is highly unlikely , that the company will tell about the sites that were not included in the tour -- for example due to entrance fees that would make the total package price overly expensive .",
+          "references": [
+            "While the travel company will most likely show them some interesting sites in order for their customers to advertise for their company to their family and friends , it is highly unlikely that the company will tell about the sites that were not included in the tour -- for example due to entrance fees that would make the total package price overly expensive .",
+            "While the travel company will most likely show them some interesting sites in order to advertise their company to their family and friends , it is highly unlikely that the company will advertise the sites that were not included in the tour -- for example , due to entrance fees that would make the total package price overly expensive .",
+            "While the travel company will most likely show them some interesting sites in order for their customers to advertise their company to their family and friends , it is highly unlikely that the company will tell them about sites that were not included in the tour -- for example , due to entrance fees that would make the total package price overly expensive .",
+            "While the travel company will most likely show their customers some interesting sites in order for them to advertise by word of mouth , it is highly unlikely that the company will tell them about sites that were not included in the tour -- for example , those with entrance fees that would make the total package price overly expensive ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "While the travel company will most likely show them some interesting sites in order for their customers to advertise for their company to their family and friends , it is highly unlikely , that the company will tell about the sites that were not included in the tour -- for example due to entrance fees that would make the total package price overly expensive .",
+          "http_ms": 6.911458011018112,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              32,
+              33,
+              []
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0005",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Disadvantage is parking their car is very difficult .",
+          "references": [
+            "A disadvantage is that parking their cars is very difficult .",
+            "A disadvantage is that parking their car is very difficult .",
+            "The disadvantage is that parking their car is very difficult .",
+            "The disadvantage is that parking their car is very difficult ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "Disadvantage is parking their car is very difficult .",
+          "http_ms": 5.152541998540983,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "selected_reference": 1,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "A",
+                "disadvantage"
+              ]
+            ],
+            [
+              2,
+              2,
+              [
+                "that"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0006",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Bigger farming are use more chemical product and substance to feed fish .",
+          "references": [
+            "Bigger farming is using more chemical products and substances to feed fish .",
+            "Big farming are using more chemical products and substances to feed fish .",
+            "Bigger farms are using more chemical products and substances to feed fish .",
+            "Bigger farms are using more chemical products and substances to feed fish ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "Bigger farming are use more chemical product and substance to feed fish .",
+          "http_ms": 7.785666995914653,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              2,
+              4,
+              [
+                "is",
+                "using"
+              ]
+            ],
+            [
+              6,
+              7,
+              [
+                "products"
+              ]
+            ],
+            [
+              8,
+              9,
+              [
+                "substances"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0007",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Forexample , My cousin is 12years old .",
+          "references": [
+            "For example , my cousin is 12 years old .",
+            "For example , my cousin is 12 years old .",
+            "For example , my cousin is 12 years old .",
+            "For example , my cousin is 12 years old ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "Forexample , My cousin is 12years old .",
+          "http_ms": 7.4762080039363354,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "For",
+                "example"
+              ]
+            ],
+            [
+              2,
+              3,
+              [
+                "my"
+              ]
+            ],
+            [
+              5,
+              6,
+              [
+                "12",
+                "years"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0008",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "if it does , you will only get some misundrestood idea about that acticle but not the original one .",
+          "references": [
+            "If it does , you will only get some misunderstood idea about that article but not the original one .",
+            "If it does , you will get a mistaken idea about that article but not the intended idea .",
+            "If it does , you will get some misunderstood idea about the article instead of the original one .",
+            "If it does , you will only get some misunderstood idea about that article but not the original one ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "if it does , you will only get some misundrestood idea about that acticle but not the original one .",
+          "http_ms": 12.040667003020644,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "If"
+              ]
+            ],
+            [
+              9,
+              10,
+              [
+                "misunderstood"
+              ]
+            ],
+            [
+              13,
+              14,
+              [
+                "article"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0009",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Secondly , chimp can also present the capability for grammer which means it can demonstrate the ability to combine words and be able to use grammatical constructions .",
+          "references": [
+            "Secondly , chimps are also capable of learning grammar , meaning they can demonstrate the ability to combine words and utilize grammatical constructions .",
+            "Secondly , chimp can also present the capability for grammar , which means it can demonstrate the ability to combine words and be able to use grammatical constructions .",
+            "Secondly , a chimp can also show the capability for grammar , which means it can demonstrate the ability to combine words and use grammatical constructions .",
+            "Secondly , chimps can also present the capability for grammar , which means they demonstrate the ability to combine words and use grammatical constructions ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "Secondly , chimp can also present the capability for grammer which means it can demonstrate the ability to combine words and be able to use grammatical constructions .",
+          "http_ms": 8.076958009041846,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 1,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              9,
+              10,
+              [
+                "grammar",
+                ","
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0010",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Nevertheless , this city is having a big change .",
+          "references": [
+            "Nevertheless , this city is going through a big change .",
+            "Nevertheless , this city is experiencing a big change .",
+            "Nevertheless , this city is undergoing a big change .",
+            "Nevertheless , this city is undergoing a big change ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "Nevertheless , this city is having a big change .",
+          "http_ms": 5.0980840169359,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              5,
+              6,
+              [
+                "going",
+                "through"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0011",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "I think to learn facts is only an evidence if the students can work hard and if they are able to keep every detailled information as tought , but it 's definitly not an evidence for their intelligence .",
+          "references": [
+            "I think to learn facts is only evidence if the students can work hard and if they are able to keep every detailed information taught , but it 's definitely not evidence of their intelligence .",
+            "I think to learn facts is only effective if the students can work hard and they are able to keep every detailed information as taught , but it 's definitely not a measure of their intelligence .",
+            "I think that to learn facts is only proof that the students can work hard and that they are able to retain detailed information they are taught , but it 's definitely not proof of their intelligence .",
+            "I think learning facts is only evidence of whether students can work hard and if they are able to retain every detail of information they are taught , but it 's definitely not evidence of their intelligence ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "I think to learn facts is only an evidence if the students can work hard and if they are able to keep every detailled information as tought , but it 's definitly not an evidence for their intelligence .",
+          "http_ms": 15.621708007529378,
+          "tp": 0,
+          "fp": 0,
+          "fn": 6,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              7,
+              8,
+              []
+            ],
+            [
+              23,
+              24,
+              [
+                "detailed"
+              ]
+            ],
+            [
+              25,
+              27,
+              [
+                "taught"
+              ]
+            ],
+            [
+              32,
+              33,
+              [
+                "definitely"
+              ]
+            ],
+            [
+              34,
+              35,
+              []
+            ],
+            [
+              36,
+              37,
+              [
+                "of"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0012",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Unforturntly , almost older people can not use internet , in spite of benefit of internet .",
+          "references": [
+            "Unfortunately , in spite of its benefits , many older people can not use the Internet .",
+            "Unfortunately , most older people can not use the internet , in spite of benefits of the internet .",
+            "Unfortunately , almost all older people can not use the internet in spite of the benefits .",
+            "Unfortunately , most older people can not use the internet in spite of its benefits ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "Unforturntly , almost older people can not use internet , in spite of benefit of internet .",
+          "http_ms": 63.64966699038632,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "Unfortunately"
+              ]
+            ],
+            [
+              2,
+              3,
+              [
+                "in",
+                "spite",
+                "of",
+                "its",
+                "benefits",
+                ",",
+                "many"
+              ]
+            ],
+            [
+              8,
+              16,
+              [
+                "the",
+                "Internet"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0021",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "He said in other words that the more flouride may create damage in human body , specifically the bone .",
+          "references": [
+            "He said in other words that the more fluoride may create damage in the human body , specifically the bone .",
+            "He said , in other words , that more fluoride may create damage in the human body , specifically the bone .",
+            "He said , in other words , that more fluoride may create damage to the human body , specifically the bones .",
+            "In other words , he said that more fluoride may damage the human body , specifically the bones ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "He said in other words that the more flouride may create damage in human body , specifically the bone .",
+          "http_ms": 7.096457993611693,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "selected_reference": 0,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              8,
+              9,
+              [
+                "fluoride"
+              ]
+            ],
+            [
+              13,
+              13,
+              [
+                "the"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0022",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "When these people create their new ideas others often look very strange on them .",
+          "references": [
+            "When these people create their new ideas , others often look very strange to them .",
+            "When these people create their new ideas others often look very strangely on them .",
+            "When these people create new ideas others often look very strange at them .",
+            "When these people create new ideas , others often look very strangely at them ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "When these people create their new ideas others often look very strange on them .",
+          "http_ms": 7.273333001649007,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "selected_reference": 1,
+          "precision": 1.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [],
+          "gold_edits": [
+            [
+              11,
+              12,
+              [
+                "strangely"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": false,
+          "detected_categories": [],
+          "applied_edits": [],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        }
+      ],
+      "unmatched_edit_candidates": [
+        {
+          "id": "jfleg-test-0013",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "So , if i have alot of information about this subject , i will taulk too much with knowledge but if i have general information for this subject , i will talk about this subjec with my limited knowlege and this case may be make me shame like when my brother asked me about some thing but i have not alot of information about this thing .",
+          "references": [
+            "So , if I have a lot of information about this subject , I will talk a lot with knowledge but if I have general information for this subject , I will talk about this subject with my limited knowledge and this case may make me shameful like when my brother asked me about some thing but I did not have a lot of information about this thing .",
+            "So , if I have a lot of information about this subject , I will talk with too much knowledge but if I have only general information for this subject , I will talk with only my limited knowledge and in this case may be ashamed like when my brother asked me about something but I did not have a lot of information on the subject .",
+            "So if I have a lot of information about a subject , then I will talk with too much knowledge , but if i have just general information about the subject , then I will talk about it with my limited knowledge , and this may cause me shame , like when my brother asked me about something but I did not have a lot of information about the subject .",
+            "So , if I have a lot of information about this subject , I will talk too much because of that knowledge , but if I only have general information about it , I will convey my limited knowledge and this may make me feel ashamed , like when my brother asked me about something that I did n't have a lot of information about ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "So , if I have alot of information about this subject , I will taulk too much with knowledge but if I have general information for this subject , I will talk about this subjec with my limited knowlege and this case may be make me shame like when my brother asked me about some thing but I have not alot of information about this thing .",
+          "http_ms": 21.51333400979638,
+          "tp": 4,
+          "fp": 1,
+          "fn": 8,
+          "selected_reference": 0,
+          "precision": 0.8,
+          "recall": 0.3333333333333333,
+          "f0_5": 0.625,
+          "predicted_edits": [
+            [
+              3,
+              4,
+              [
+                "I"
+              ]
+            ],
+            [
+              12,
+              13,
+              [
+                "I"
+              ]
+            ],
+            [
+              21,
+              22,
+              [
+                "I"
+              ]
+            ],
+            [
+              29,
+              30,
+              [
+                "I"
+              ]
+            ],
+            [
+              57,
+              58,
+              [
+                "I"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              3,
+              4,
+              [
+                "I"
+              ]
+            ],
+            [
+              5,
+              6,
+              [
+                "a",
+                "lot"
+              ]
+            ],
+            [
+              12,
+              13,
+              [
+                "I"
+              ]
+            ],
+            [
+              14,
+              17,
+              [
+                "talk",
+                "a",
+                "lot"
+              ]
+            ],
+            [
+              21,
+              22,
+              [
+                "I"
+              ]
+            ],
+            [
+              29,
+              30,
+              [
+                "I"
+              ]
+            ],
+            [
+              34,
+              35,
+              [
+                "subject"
+              ]
+            ],
+            [
+              38,
+              39,
+              [
+                "knowledge"
+              ]
+            ],
+            [
+              43,
+              44,
+              []
+            ],
+            [
+              46,
+              47,
+              [
+                "shameful"
+              ]
+            ],
+            [
+              57,
+              58,
+              [
+                "I",
+                "did",
+                "not"
+              ]
+            ],
+            [
+              59,
+              61,
+              [
+                "a",
+                "lot"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement"
+          ],
+          "applied_edits": [
+            {
+              "start": 8,
+              "end": 9,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 8,
+              "corrected_end": 9,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 56,
+              "end": 57,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 56,
+              "corrected_end": 57,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 100,
+              "end": 101,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 100,
+              "corrected_end": 101,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 146,
+              "end": 147,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 146,
+              "corrected_end": 147,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 287,
+              "end": 288,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 287,
+              "corrected_end": 288,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0014",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "becuse if i see some one did somthing to may safe me time and engy and it wok 's i will do it .",
+          "references": [
+            "Because if I see someone did something that may save me time and energy and it works , I will do it .",
+            "Because if I see that someone did something that may save me time and energy and it works I will also do it .",
+            "Because if I see someone did something to save me time and energy and it works , I will do it .",
+            "If I see that someone did something that may save me me time and energy , and it works , then I will do it too ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "becuse if I see some one did somthing to may safe me time and engy and its wok 's I will do it .",
+          "http_ms": 12.359916989225894,
+          "tp": 1,
+          "fp": 2,
+          "fn": 6,
+          "selected_reference": 0,
+          "precision": 0.3333333333333333,
+          "recall": 0.14285714285714285,
+          "f0_5": 0.2631578947368421,
+          "predicted_edits": [
+            [
+              2,
+              3,
+              [
+                "I"
+              ]
+            ],
+            [
+              16,
+              17,
+              [
+                "its"
+              ]
+            ],
+            [
+              20,
+              21,
+              [
+                "I"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "Because"
+              ]
+            ],
+            [
+              2,
+              3,
+              [
+                "I"
+              ]
+            ],
+            [
+              4,
+              6,
+              [
+                "someone"
+              ]
+            ],
+            [
+              7,
+              9,
+              [
+                "something",
+                "that"
+              ]
+            ],
+            [
+              10,
+              11,
+              [
+                "save"
+              ]
+            ],
+            [
+              14,
+              15,
+              [
+                "energy"
+              ]
+            ],
+            [
+              17,
+              21,
+              [
+                "works",
+                ",",
+                "I"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement"
+          ],
+          "applied_edits": [
+            {
+              "start": 10,
+              "end": 11,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 10,
+              "corrected_end": 11,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 71,
+              "end": 73,
+              "original": "it",
+              "replacement": "its",
+              "category": "Pronoun agreement",
+              "explanation": "It seems that the possessive pronoun “its” fits better in this context. Please verify.",
+              "rule_id": "IT_ITS",
+              "corrected_start": 71,
+              "corrected_end": 74,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 81,
+              "end": 82,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 82,
+              "corrected_end": 83,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0025",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "If they prefer to choose cars than motor bike , that means there will be many cars .",
+          "references": [
+            "If they prefer to choose cars than motor bikes , that means there will be many cars .",
+            "If people prefer to choose cars over motorbikes , that means there will be many cars .",
+            "If they prefer to choose cars instead of motor bikes , there will be many cars .",
+            "If they prefer to choose cars over motor bikes , that means that there will be many cars ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "If they prefer to choose cars than motorbike , that means there will be many cars .",
+          "http_ms": 5.8083750191144645,
+          "tp": 0,
+          "fp": 1,
+          "fn": 1,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              7,
+              9,
+              [
+                "motorbike"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              8,
+              9,
+              [
+                "bikes"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Other grammar"
+          ],
+          "applied_edits": [
+            {
+              "start": 35,
+              "end": 45,
+              "original": "motor bike",
+              "replacement": "motorbike",
+              "category": "Other grammar",
+              "explanation": "This is normally spelled as one word.",
+              "rule_id": "MOTOR_COMPOUNDS",
+              "corrected_start": 35,
+              "corrected_end": 44,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0039",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "People tends to choose other medias , and that is why litterature is in danger .",
+          "references": [
+            "People tend to choose other medias , and that is why literature is in danger .",
+            "People tend to choose other types of media and that is why literature is in danger .",
+            "People tend to choose other media types , and that is why literature is in danger .",
+            "People tend to choose other media , which is why literature is in danger ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "People tends to choose other mediae , and that is why litterature is in danger .",
+          "http_ms": 12.779417011188343,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              5,
+              6,
+              [
+                "mediae"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              1,
+              2,
+              [
+                "tend"
+              ]
+            ],
+            [
+              11,
+              12,
+              [
+                "literature"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Singular and plural noun"
+          ],
+          "applied_edits": [
+            {
+              "start": 29,
+              "end": 35,
+              "original": "medias",
+              "replacement": "mediae",
+              "category": "Singular and plural noun",
+              "explanation": "Possible spelling mistake. Did you mean “mediae”, the plural form of the noun ‘media’?",
+              "rule_id": "MORFOLOGIK_RULE_EN_US",
+              "corrected_start": 29,
+              "corrected_end": 35,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0041",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "So for these reasons i really believe that it 's important to have a broad knowledge on different subjects , instead of being focused on just one , because sometime the answer that we are searching for , we can easily find it in a field that can seems not related to our purpose .",
+          "references": [
+            "So , for these reasons , I really believe that it 's important to have broad knowledge on different subjects instead of being focused on just one , because sometimes we can easily find the answer that we are searching for in a field that can seem unrelated to our purpose .",
+            "So for these reasons , I really believe that it 's important to have a broad knowledge on different subjects , instead of being focused on just one , because sometimes the answer that we are searching for , we can easily find it in a field that can seem not related to our purpose .",
+            "So for these reasons , I really believe that it 's important to have a broad knowledge of different subjects instead of being focused on just one , because sometimes the answer that we are searching for can be easily found in a field that can seem unrelated to our purpose .",
+            "For these reasons , I really believe that it 's important to have broad knowledge on different subjects , instead of being focused on just one , because sometimes the answer that we are searching for can easily be found in a field that seems unrelated to our problem ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "So for these reasons I really believe that it 's important to have broad knowledge on different subjects , instead of being focused on just one , because sometime the answer that we are searching for , we can easily find it in a field that can seems not related to our purpose .",
+          "http_ms": 7.4617500067688525,
+          "tp": 1,
+          "fp": 1,
+          "fn": 6,
+          "selected_reference": 0,
+          "precision": 0.5,
+          "recall": 0.14285714285714285,
+          "f0_5": 0.3333333333333333,
+          "predicted_edits": [
+            [
+              4,
+              5,
+              [
+                "I"
+              ]
+            ],
+            [
+              14,
+              15,
+              []
+            ]
+          ],
+          "gold_edits": [
+            [
+              1,
+              1,
+              [
+                ","
+              ]
+            ],
+            [
+              4,
+              5,
+              [
+                ",",
+                "I"
+              ]
+            ],
+            [
+              14,
+              15,
+              []
+            ],
+            [
+              20,
+              21,
+              []
+            ],
+            [
+              30,
+              31,
+              [
+                "sometimes",
+                "we",
+                "can",
+                "easily",
+                "find"
+              ]
+            ],
+            [
+              38,
+              44,
+              []
+            ],
+            [
+              49,
+              52,
+              [
+                "seem",
+                "unrelated"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Article and determiner",
+            "Pronoun agreement"
+          ],
+          "applied_edits": [
+            {
+              "start": 21,
+              "end": 22,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 21,
+              "corrected_end": 22,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 67,
+              "end": 84,
+              "original": "a broad knowledge",
+              "replacement": "broad knowledge",
+              "category": "Article and determiner",
+              "explanation": "Uncountable nouns are usually not used with an indefinite article. Use simply “broad knowledge”.",
+              "rule_id": "A_UNCOUNTABLE",
+              "corrected_start": 67,
+              "corrected_end": 82,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0044",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "I know lots of old people who go to parties , stay always in contact with others people .",
+          "references": [
+            "I know lots of old people who go to parties and stay in contact with other people .",
+            "I know lots of old people who go to parties and who always stay in contact with other people .",
+            "I know lots of older people who go to parties and always stay in contact with others .",
+            "I know lots of old people who go to parties and always stay in contact with others ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "I know lots of old people who go to parties , always stay in contact with others people .",
+          "http_ms": 6.5902080095838755,
+          "tp": 1,
+          "fp": 1,
+          "fn": 2,
+          "selected_reference": 0,
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f0_5": 0.45454545454545453,
+          "predicted_edits": [
+            [
+              11,
+              11,
+              [
+                "always"
+              ]
+            ],
+            [
+              12,
+              13,
+              []
+            ]
+          ],
+          "gold_edits": [
+            [
+              10,
+              11,
+              [
+                "and"
+              ]
+            ],
+            [
+              12,
+              13,
+              []
+            ],
+            [
+              16,
+              17,
+              [
+                "other"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Word order"
+          ],
+          "applied_edits": [
+            {
+              "start": 46,
+              "end": 57,
+              "original": "stay always",
+              "replacement": "always stay",
+              "category": "Word order",
+              "explanation": "The adverb ‘always’ is usually put before the verb ‘stay’.",
+              "rule_id": "ADVERB_WORD_ORDER",
+              "corrected_start": 46,
+              "corrected_end": 57,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0045",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "But these thing seem to hard for old people , they move so hardly , and do n't have health body to play this thing like sports .",
+          "references": [
+            "But these things seem too hard for old people , they move so difficultly , and do n't have a healthy body to play things like sports .",
+            "But these things seem too hard for old people , they move so slowly , and do n't have health bodies to use this thing like athletes .",
+            "But these things seem too hard for old people since they hardly move and do n't have healthy bodies to play things like sports .",
+            "These thing seem too hard for old people , because they move with so much difficulty and do n't have health bodies to play sports ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "But this thing seem to hard for old people , they move so hardly , and do n't have health body to play this thing like sports .",
+          "http_ms": 6.7820000112988055,
+          "tp": 0,
+          "fp": 1,
+          "fn": 5,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              1,
+              2,
+              [
+                "this"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              2,
+              3,
+              [
+                "things"
+              ]
+            ],
+            [
+              4,
+              5,
+              [
+                "too"
+              ]
+            ],
+            [
+              13,
+              14,
+              [
+                "difficultly"
+              ]
+            ],
+            [
+              19,
+              20,
+              [
+                "a",
+                "healthy"
+              ]
+            ],
+            [
+              23,
+              25,
+              [
+                "things"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Article and determiner"
+          ],
+          "applied_edits": [
+            {
+              "start": 4,
+              "end": 15,
+              "original": "these thing",
+              "replacement": "this thing",
+              "category": "Article and determiner",
+              "explanation": "The plural determiner ‘these’ does not agree with the singular noun ‘thing’.",
+              "rule_id": "THIS_NNS",
+              "corrected_start": 4,
+              "corrected_end": 14,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0048",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "In her salary we cant buy some car because we are planing to finish our hause in Binangonan , Rizal and we will planing to finish my study in Boston .",
+          "references": [
+            "With her salary , we ca n't buy some car because we are planning to finish our house in Binangonan , Rizal and we will be planning to finish my study in Boston .",
+            "With her salary we ca n't buy some cars because we are planning to finish our house in Binangonan , Rizal and I am planning to finish my study in Boston .",
+            "On her salary we ca n't buy a car because we are planning to finish our house in Binangonan , Rizal and we will be planning to finish my studies in Boston .",
+            "On her salary , we ca n't buy a car because we are planning to finish our house in Binangonan , Rizal , and pay tuition so I can finish my studies in Boston ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "In her salary we cant buy some car because we are planing to finish our hause in Binangonan , Rizal and we will plane to finish my study in Boston .",
+          "http_ms": 70.33020901144482,
+          "tp": 0,
+          "fp": 1,
+          "fn": 6,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              23,
+              24,
+              [
+                "plane"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              0,
+              1,
+              [
+                "With"
+              ]
+            ],
+            [
+              3,
+              3,
+              [
+                ","
+              ]
+            ],
+            [
+              4,
+              5,
+              [
+                "ca",
+                "n't"
+              ]
+            ],
+            [
+              11,
+              12,
+              [
+                "planning"
+              ]
+            ],
+            [
+              15,
+              16,
+              [
+                "house"
+              ]
+            ],
+            [
+              23,
+              24,
+              [
+                "be",
+                "planning"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Other grammar"
+          ],
+          "applied_edits": [
+            {
+              "start": 112,
+              "end": 119,
+              "original": "planing",
+              "replacement": "plane",
+              "category": "Other grammar",
+              "explanation": "Modal verbs like ‘can’ or ‘will’ require the following verb to be in its base form.",
+              "rule_id": "MD_BASEFORM",
+              "corrected_start": 112,
+              "corrected_end": 117,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0092",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "Even if we are failed , We have to try to get a new things .",
+          "references": [
+            "Even if we all failed , we have to try to get new things .",
+            "Even if we may fail , we have to try to get new things .",
+            "Even if we fail , we have to try and get new things .",
+            "Even if we have failed , we have to try to get new things ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "Even if we are failed , We have to try to get a new thing .",
+          "http_ms": 5.672708997735754,
+          "tp": 0,
+          "fp": 1,
+          "fn": 3,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              14,
+              15,
+              [
+                "thing"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              3,
+              4,
+              [
+                "all"
+              ]
+            ],
+            [
+              6,
+              7,
+              [
+                "we"
+              ]
+            ],
+            [
+              12,
+              13,
+              []
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Article and determiner"
+          ],
+          "applied_edits": [
+            {
+              "start": 46,
+              "end": 58,
+              "original": "a new things",
+              "replacement": "a new thing",
+              "category": "Article and determiner",
+              "explanation": "The plural noun “things” cannot be used with the article “a”. Did you mean “a new thing” or “new things”?",
+              "rule_id": "A_NNS",
+              "corrected_start": 46,
+              "corrected_end": 57,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0094",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "I put into this group of people , everyone who have arrive to that success with his own work , i mean people who work very hard and try for example to develop new kinds of work , of technologies or someone who tries to do his work in another way to arrive the goal that he want easily .",
+          "references": [
+            "I put into this group of people , everyone who has arrived to success with his own work , I mean people who work very hard and try , for example to develop new kinds of work , of technology or someone who tries to do his work in another way to arrive to the goal that he wants easily .",
+            "I put into this group of people , everyone who arrived to that success with his own work ; I mean people who work very hard and try for example to develop new kinds of work , technologies or someone who tries to do his work in another way to arrive the goal that he wants easily .",
+            "I was put into this group of people where everyone achieved success with their own work , I mean people who work very hard and try to develop new kinds of work , technologies or someone who tries to do his work in another way to arrive at the goal that he wants easily .",
+            "I put into this group everyone who has achieved that success with their own work : people who work very hard and try to develop new kinds of work or technology , or those who try to do work in another way to easily achieve a goal ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "I put into this group of people , everyone who have arrived to that success with his own work , I mean people who work very hard and try for example to develop new kinds of work , of technologies or someone who tries to do his work in another way to arrive the goal that he want easily .",
+          "http_ms": 7.975625019753352,
+          "tp": 1,
+          "fp": 1,
+          "fn": 6,
+          "selected_reference": 0,
+          "precision": 0.5,
+          "recall": 0.14285714285714285,
+          "f0_5": 0.3333333333333333,
+          "predicted_edits": [
+            [
+              11,
+              12,
+              [
+                "arrived"
+              ]
+            ],
+            [
+              20,
+              21,
+              [
+                "I"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              10,
+              12,
+              [
+                "has",
+                "arrived"
+              ]
+            ],
+            [
+              13,
+              14,
+              []
+            ],
+            [
+              20,
+              21,
+              [
+                "I"
+              ]
+            ],
+            [
+              29,
+              29,
+              [
+                ","
+              ]
+            ],
+            [
+              39,
+              40,
+              [
+                "technology"
+              ]
+            ],
+            [
+              53,
+              53,
+              [
+                "to"
+              ]
+            ],
+            [
+              57,
+              58,
+              [
+                "wants"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement",
+            "Verb tense and aspect"
+          ],
+          "applied_edits": [
+            {
+              "start": 52,
+              "end": 58,
+              "original": "arrive",
+              "replacement": "arrived",
+              "category": "Verb tense and aspect",
+              "explanation": "It appears that the past participle should be used here.",
+              "rule_id": "HAVE_PART_AGREEMENT",
+              "corrected_start": 52,
+              "corrected_end": 59,
+              "source": "LanguageTool"
+            },
+            {
+              "start": 95,
+              "end": 96,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 96,
+              "corrected_end": 97,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0110",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "In my essy i want to focus on : how impotant is for students to learn facts .",
+          "references": [
+            "In my essay , I want to focus on how important it is for students to learn facts .",
+            "In my essay I want to focus on how important it is for students to learn facts .",
+            "In my essay I want to focus on how important it is for students to learn facts .",
+            "In my essay I want to focus on how important it is for students to learn facts ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "In my essy I want to focus on : how impotant is for students to learn facts .",
+          "http_ms": 10.358792002080008,
+          "tp": 0,
+          "fp": 1,
+          "fn": 3,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              3,
+              4,
+              [
+                "I"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              2,
+              4,
+              [
+                "essay",
+                ",",
+                "I"
+              ]
+            ],
+            [
+              8,
+              9,
+              []
+            ],
+            [
+              10,
+              11,
+              [
+                "important",
+                "it"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement"
+          ],
+          "applied_edits": [
+            {
+              "start": 11,
+              "end": 12,
+              "original": "i",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "The personal pronoun “I” should be uppercase.",
+              "rule_id": "I_LOWERCASE",
+              "corrected_start": 11,
+              "corrected_end": 12,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        },
+        {
+          "id": "jfleg-test-0127",
+          "source": "JFLEG",
+          "split": "test",
+          "text": "New experiences to somebory is the same of the challenger and challenger is moviment , rason to some people been continue living .",
+          "references": [
+            "New experiences to somebody is the same as a challenge and the challenge is movement , which is the reason that some people have continued to live .",
+            "New experiences for someone is the same challenge and that challenge is movement , and the reason that some people continue living .",
+            "New experiences to somebody is the same as the challenger and challenger is movement and reason for some people to continue living .",
+            "To some people , new experiences are a challenge and challenges are the reasons that some people continue living ."
+          ],
+          "dataset": "jfleg_test",
+          "mode": "guarded",
+          "prediction": "New experiences to somebory is the same of the challenger and challenger is moviment , rason to some people been continued living .",
+          "http_ms": 15.1880000194069,
+          "tp": 0,
+          "fp": 1,
+          "fn": 2,
+          "selected_reference": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              20,
+              21,
+              [
+                "continued"
+              ]
+            ]
+          ],
+          "gold_edits": [
+            [
+              0,
+              17,
+              [
+                "To"
+              ]
+            ],
+            [
+              19,
+              20,
+              [
+                ",",
+                "new",
+                "experiences",
+                "are",
+                "a",
+                "challenge",
+                "and",
+                "challenges",
+                "are",
+                "the",
+                "reasons",
+                "that",
+                "some",
+                "people"
+              ]
+            ]
+          ],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Verb tense and aspect"
+          ],
+          "applied_edits": [
+            {
+              "start": 113,
+              "end": 121,
+              "original": "continue",
+              "replacement": "continued",
+              "category": "Verb tense and aspect",
+              "explanation": "Consider using either the past participle “continued” or the present participle “continuing” here.",
+              "rule_id": "BEEN_PART_AGREEMENT",
+              "corrected_start": 113,
+              "corrected_end": 122,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        }
+      ],
+      "overcorrected_controls": [
+        {
+          "id": "heldout-43",
+          "source": "Independent authored challenge set",
+          "split": "heldout",
+          "text": "He is taller than me.",
+          "references": [
+            "He is taller than me."
+          ],
+          "category": "Correct control",
+          "control": true,
+          "note": "Accepted informal comparison",
+          "dataset": "authored_holdout",
+          "mode": "guarded",
+          "prediction": "He is taller than I.",
+          "http_ms": 3.576624993002042,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "selected_reference": 0,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f0_5": 0.0,
+          "predicted_edits": [
+            [
+              4,
+              5,
+              [
+                "I"
+              ]
+            ]
+          ],
+          "gold_edits": [],
+          "exact_match": false,
+          "changed": true,
+          "detected_categories": [
+            "Pronoun agreement"
+          ],
+          "applied_edits": [
+            {
+              "start": 18,
+              "end": 20,
+              "original": "me",
+              "replacement": "I",
+              "category": "Pronoun agreement",
+              "explanation": "In formal / written English, it is recommended that you use a subject pronoun.",
+              "rule_id": "THAN_I",
+              "corrected_start": 18,
+              "corrected_end": 19,
+              "source": "LanguageTool"
+            }
+          ],
+          "engine_metadata": {
+            "name": "Local LanguageTool with contextual rules and application edit policy",
+            "version": "6.6",
+            "language": "en-US",
+            "training": "No training or fine-tuning performed",
+            "offset_unit": "Unicode codepoints",
+            "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+          }
+        }
+      ],
+      "interpretation": "Unmatched edits can be valid alternatives absent from references. A human must review them before labeling them incorrect or meaning-changing. Missed and overcorrection candidates are judged against the stated reference/control annotation."
+    }
+  }
+}

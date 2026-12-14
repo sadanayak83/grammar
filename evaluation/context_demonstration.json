@@ -1,0 +1,73 @@
+[
+  {
+    "original": "I have seen him yesterday.",
+    "corrected": "I saw him yesterday.",
+    "mode": "guarded",
+    "results": [
+      {
+        "original": "I have seen him yesterday.",
+        "corrected": "I saw him yesterday.",
+        "start": 0,
+        "end": 26,
+        "error_category": "Verb tense and aspect",
+        "errors": [
+          {
+            "start": 2,
+            "end": 11,
+            "original": "have seen",
+            "replacement": "saw",
+            "category": "Verb tense and aspect",
+            "explanation": "A finished past-time expression (for example, yesterday) calls for simple past here; the perfect auxiliary is removed and the past verb form is used.",
+            "rule_id": "CONTEXT_FINISHED_PAST",
+            "corrected_start": 2,
+            "corrected_end": 5,
+            "source": "Application contextual rule"
+          }
+        ],
+        "suppressed": []
+      }
+    ],
+    "summary": {
+      "sentences": 1,
+      "applied": 1,
+      "suppressed": 0
+    },
+    "engine": {
+      "name": "Local LanguageTool with contextual rules and application edit policy",
+      "version": "6.6",
+      "language": "en-US",
+      "training": "No training or fine-tuning performed",
+      "offset_unit": "Unicode codepoints",
+      "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+    }
+  },
+  {
+    "original": "I have seen him many times.",
+    "corrected": "I have seen him many times.",
+    "mode": "guarded",
+    "results": [
+      {
+        "original": "I have seen him many times.",
+        "corrected": "I have seen him many times.",
+        "start": 0,
+        "end": 27,
+        "error_category": "No automatic correction",
+        "errors": [],
+        "suppressed": []
+      }
+    ],
+    "summary": {
+      "sentences": 1,
+      "applied": 0,
+      "suppressed": 0
+    },
+    "engine": {
+      "name": "Local LanguageTool with contextual rules and application edit policy",
+      "version": "6.6",
+      "language": "en-US",
+      "training": "No training or fine-tuning performed",
+      "offset_unit": "Unicode codepoints",
+      "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+    }
+  }
+]

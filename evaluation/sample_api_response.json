@@ -1,0 +1,76 @@
+{
+  "original": "She go to college every day. They was playing cricket.",
+  "corrected": "She goes to college every day. They were playing cricket.",
+  "mode": "guarded",
+  "results": [
+    {
+      "original": "She go to college every day.",
+      "corrected": "She goes to college every day.",
+      "start": 0,
+      "end": 28,
+      "error_category": "Subject-verb agreement",
+      "errors": [
+        {
+          "start": 4,
+          "end": 6,
+          "original": "go",
+          "replacement": "goes",
+          "category": "Subject-verb agreement",
+          "explanation": "The pronoun ‘She’ is usually used with a third-person or a past tense verb.",
+          "rule_id": "HE_VERB_AGR",
+          "corrected_start": 4,
+          "corrected_end": 8,
+          "source": "LanguageTool"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "original": "They was playing cricket.",
+      "corrected": "They were playing cricket.",
+      "start": 29,
+      "end": 54,
+      "error_category": "Subject-verb agreement",
+      "errors": [
+        {
+          "start": 5,
+          "end": 8,
+          "original": "was",
+          "replacement": "were",
+          "category": "Subject-verb agreement",
+          "explanation": "A plural subject (or you) takes were in the past tense; the past-time meaning is retained.",
+          "rule_id": "CONTEXT_PLURAL_PAST_AGREEMENT",
+          "corrected_start": 5,
+          "corrected_end": 9,
+          "source": "Application contextual rule"
+        }
+      ],
+      "suppressed": [
+        {
+          "start": 5,
+          "end": 8,
+          "original": "was",
+          "replacement": "are",
+          "category": "Subject-verb agreement",
+          "explanation": "Use a third-person plural verb with ‘they’.",
+          "rule_id": "PERS_PRONOUN_AGREEMENT",
+          "reason": "Overlapping suggestion was not applied twice.",
+          "source": "LanguageTool"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "sentences": 2,
+    "applied": 2,
+    "suppressed": 1
+  },
+  "engine": {
+    "name": "Local LanguageTool with contextual rules and application edit policy",
+    "version": "6.6",
+    "language": "en-US",
+    "training": "No training or fine-tuning performed",
+    "offset_unit": "Unicode codepoints",
+    "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "heldout-01",
+    "mode": "guarded",
+    "type": "Undetected grammatical error",
+    "input": "My brother work at the library.",
+    "output": "My brother work at the library.",
+    "reference": "My brother works at the library.",
+    "rules": [],
+    "interpretation": "The singular subject brother requires works in ordinary present-tense prose. Both modes leave work unchanged, demonstrating a rule-coverage gap.",
+    "proposed_improvement": "Add dependency-aware subject-head agreement rules and test them on separate development data, including intervening modifiers."
+  },
+  {
+    "id": "heldout-13",
+    "mode": "guarded",
+    "type": "Incorrect correction",
+    "input": "He is write an email now.",
+    "output": "He is written an email now.",
+    "reference": "He is writing an email now.",
+    "rules": [
+      "BEEN_PART_AGREEMENT"
+    ],
+    "interpretation": "The engine selects written, the first of the library suggestions, although is writing an email now is the appropriate active progressive construction. The output remains ungrammatical for this intended reading.",
+    "proposed_improvement": "Rank alternatives using syntactic argument structure and aspect context; retain uncertain alternatives for user review."
+  },
+  {
+    "id": "heldout-43",
+    "mode": "guarded",
+    "type": "Unnecessary correction to a valid control",
+    "input": "He is taller than me.",
+    "output": "He is taller than I.",
+    "reference": "He is taller than me.",
+    "rules": [
+      "THAN_I"
+    ],
+    "interpretation": "He is taller than me is accepted informal English. The THAN_I rule explicitly recommends a formal/written form, but guarded mode still auto-applies it as Pronoun agreement. This conflates register advice with a required grammar edit.",
+    "proposed_improvement": "Make register configurable and use rule-level exclusions in addition to category filtering. Do not silently impose a formal pronoun policy."
+  },
+  {
+    "id": "heldout-45",
+    "mode": "basic",
+    "type": "Meaning-strengthening style rewrite",
+    "input": "We had a really good time at the concert.",
+    "output": "We had a perfect time at the concert.",
+    "reference": "We had a really good time at the concert.",
+    "rules": [
+      "EXTREME_ADJECTIVES"
+    ],
+    "interpretation": "Really good is grammatical and does not entail perfect. Basic mode auto-applies EXTREME_ADJECTIVES and strengthens the evaluation. Guarded mode suppresses the style edit and preserves the original.",
+    "proposed_improvement": "Offer style edits as optional suggestions; use a conservative default and semantic/entailment checks for paraphrases."
+  },
+  {
+    "id": "heldout-31",
+    "mode": "basic",
+    "type": "Scoring limitation, not a demonstrated model failure",
+    "input": "She explained me the procedure.",
+    "output": "She explained to me the procedure.",
+    "reference": "She explained the procedure to me.",
+    "rules": [
+      "EXPLAIN_TO"
+    ],
+    "interpretation": "She explained to me the procedure is a valid correction, although the single authored reference says She explained the procedure to me. Exact edit matching marks the alternative as FP/FN. This illustrates finite-reference and alignment limits rather than an automatically incorrect correction.",
+    "proposed_improvement": "Add multiple independently validated references or use expert acceptability judgments alongside exact-match metrics."
+  }
+]

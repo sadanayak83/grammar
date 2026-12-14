@@ -1,0 +1,79 @@
+[
+  {
+    "case": "empty",
+    "status": 400,
+    "response": {
+      "error": "Enter at least one English sentence."
+    }
+  },
+  {
+    "case": "missing",
+    "status": 400,
+    "response": {
+      "error": "The text field must be a string."
+    }
+  },
+  {
+    "case": "numeric",
+    "status": 400,
+    "response": {
+      "error": "The text field must be a string."
+    }
+  },
+  {
+    "case": "mode",
+    "status": 400,
+    "response": {
+      "error": "Mode must be guarded or basic."
+    }
+  },
+  {
+    "case": "long",
+    "status": 413,
+    "response": {
+      "error": "Text must contain no more than 5,000 characters."
+    }
+  },
+  {
+    "case": "invalid_json",
+    "status": 400,
+    "response": {
+      "error": "The request body is not valid JSON."
+    }
+  },
+  {
+    "case": "wrong_content_type",
+    "status": 400,
+    "response": {
+      "error": "Send a JSON object with Content-Type: application/json."
+    }
+  },
+  {
+    "case": "wrong_json_shape",
+    "status": 400,
+    "response": {
+      "error": "The JSON body must be an object."
+    }
+  },
+  {
+    "case": "wrong_mode_type",
+    "status": 400,
+    "response": {
+      "error": "Mode must be guarded or basic."
+    }
+  },
+  {
+    "case": "null_character",
+    "status": 400,
+    "response": {
+      "error": "Text must not contain null characters."
+    }
+  },
+  {
+    "case": "invalid_unicode",
+    "status": 400,
+    "response": {
+      "error": "The text contains an invalid Unicode character."
+    }
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "original": "She go to college every day. I am interested on NLP. He bought an university book. I have seen him yesterday.",
+  "corrected": "She goes to college every day. I am interested in NLP. He bought a university book. I saw him yesterday.",
+  "mode": "guarded",
+  "results": [
+    {
+      "original": "She go to college every day.",
+      "corrected": "She goes to college every day.",
+      "start": 0,
+      "end": 28,
+      "error_category": "Subject-verb agreement",
+      "errors": [
+        {
+          "start": 4,
+          "end": 6,
+          "original": "go",
+          "replacement": "goes",
+          "category": "Subject-verb agreement",
+          "explanation": "The pronoun ‘She’ is usually used with a third-person or a past tense verb.",
+          "rule_id": "HE_VERB_AGR",
+          "corrected_start": 4,
+          "corrected_end": 8,
+          "source": "LanguageTool"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "original": "I am interested on NLP.",
+      "corrected": "I am interested in NLP.",
+      "start": 29,
+      "end": 52,
+      "error_category": "Preposition",
+      "errors": [
+        {
+          "start": 16,
+          "end": 18,
+          "original": "on",
+          "replacement": "in",
+          "category": "Preposition",
+          "explanation": "The adjective interested normally selects in when introducing its topic or activity.",
+          "rule_id": "CONTEXT_INTERESTED_IN",
+          "corrected_start": 16,
+          "corrected_end": 18,
+          "source": "Application contextual rule"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "original": "He bought an university book.",
+      "corrected": "He bought a university book.",
+      "start": 53,
+      "end": 82,
+      "error_category": "Article and determiner",
+      "errors": [
+        {
+          "start": 10,
+          "end": 12,
+          "original": "an",
+          "replacement": "a",
+          "category": "Article and determiner",
+          "explanation": "Use “a” instead of ‘an’ if the following word doesn’t start with a vowel sound, e.g. ‘a sentence’, ‘a university’.",
+          "rule_id": "EN_A_VS_AN",
+          "corrected_start": 10,
+          "corrected_end": 11,
+          "source": "LanguageTool"
+        }
+      ],
+      "suppressed": []
+    },
+    {
+      "original": "I have seen him yesterday.",
+      "corrected": "I saw him yesterday.",
+      "start": 83,
+      "end": 109,
+      "error_category": "Verb tense and aspect",
+      "errors": [
+        {
+          "start": 2,
+          "end": 11,
+          "original": "have seen",
+          "replacement": "saw",
+          "category": "Verb tense and aspect",
+          "explanation": "A finished past-time expression (for example, yesterday) calls for simple past here; the perfect auxiliary is removed and the past verb form is used.",
+          "rule_id": "CONTEXT_FINISHED_PAST",
+          "corrected_start": 2,
+          "corrected_end": 5,
+          "source": "Application contextual rule"
+        }
+      ],
+      "suppressed": []
+    }
+  ],
+  "summary": {
+    "sentences": 4,
+    "applied": 4,
+    "suppressed": 0
+  },
+  "engine": {
+    "name": "Local LanguageTool with contextual rules and application edit policy",
+    "version": "6.6",
+    "language": "en-US",
+    "training": "No training or fine-tuning performed",
+    "offset_unit": "Unicode codepoints",
+    "meaning_preservation": "Conservative heuristics; not a semantic guarantee"
+  }
+}
