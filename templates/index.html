@@ -4,14 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#163d35">
-  <title>Clearline — Grammar Studio</title>
+  {% set app_name = 'BITS NLP Assignment  from Group 138' %}
+  <title>{{ app_name }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
   <script src="{{ url_for('static', filename='app.js') }}" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#editor">Skip to writing</a>
   <header class="site-header shell">
-    <a class="brand" href="/" aria-label="Clearline home"><span class="brand-icon" aria-hidden="true">cl<span></span></span><span>clearline<span class="brand-sub">GRAMMAR STUDIO</span></span></a>
+    <a class="brand" href="{{ url_for('index') }}" aria-labelledby="app-name" aria-describedby="app-semester app-byline">
+      <span class="brand-icon" id="app-semester"><strong>BITS</strong> <span>3rd Sem</span></span>
+      <span class="brand-copy">
+        <span class="brand-title" id="app-name">{{ app_name }}</span>
+        <span class="brand-byline" id="app-byline">by Sadananda, Shreyas, Suneel and Irol</span>
+      </span>
+    </a>
   </header>
 
   <main class="shell">
